@@ -94,6 +94,7 @@
       setText('pensionRateLabel', (r.rates.pension * 100).toFixed(2) + '%');
       setText('empRateLabel', (r.rates.employment * 100).toFixed(2) + '%');
       setText('tableYearLabel', String(r.year));
+      setText('tableAssumption', '아래 표는 부양가족 ' + dependents + '명(본인 포함), 월 비과세 ' + plain(r.monthlyNonTaxable) + '원, ' + r.year + '년 요율을 가정한 값입니다. 위 계산기에서 조건을 바꾸면 즉시 다시 계산됩니다.');
 
       var rows = L.salaryTable(input).map(function (row) {
         return '<tr><td>연봉 ' + plain(row.annual / 10000) + '만원</td>' +
