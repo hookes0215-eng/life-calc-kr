@@ -1,0 +1,287 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>판매 마진 계산기 | 스마트스토어 수수료·부가세 반영 순수익</title>
+<meta name="description" content="판매가, 매입가, 배송비, 스마트스토어 판매수수료(2.73%)와 주문관리수수료를 넣으면 부가세를 반영한 순수익과 마진율, 손익분기 판매가를 계산합니다. 2025년 6월 개편된 수수료 체계 기준입니다.">
+<link rel="canonical" href="https://hookes0215-eng.github.io/life-calc-kr/margin.html">
+<meta name="robots" content="index,follow,max-image-preview:large">
+<meta name="theme-color" content="#1f56d6">
+<meta property="og:type" content="article">
+<meta property="og:site_name" content="생활계산소">
+<meta property="og:locale" content="ko_KR">
+<meta property="og:title" content="판매 마진 계산기 — 수수료·부가세 넣은 진짜 순수익">
+<meta property="og:description" content="스마트스토어 판매수수료와 주문관리수수료를 반영한 순수익·마진율 계산">
+<meta property="og:url" content="https://hookes0215-eng.github.io/life-calc-kr/margin.html">
+<meta name="twitter:card" content="summary">
+<link rel="stylesheet" href="assets/style.css">
+<script type="application/ld+json">
+{
+  "@context": "https://schema.org",
+  "@graph": [
+    {
+      "@type": "WebApplication",
+      "name": "판매 마진·부가세 계산기",
+      "url": "https://hookes0215-eng.github.io/life-calc-kr/margin.html",
+      "applicationCategory": "BusinessApplication",
+      "operatingSystem": "Any",
+      "inLanguage": "ko-KR",
+      "offers": { "@type": "Offer", "price": "0", "priceCurrency": "KRW" },
+      "description": "판매가·원가·수수료·배송비로 순수익과 마진율, 손익분기 판매가를 계산하는 도구"
+    },
+    {
+      "@type": "FAQPage",
+      "mainEntity": [
+        {
+          "@type": "Question",
+          "name": "스마트스토어 수수료는 총 몇 %인가요?",
+          "acceptedAnswer": { "@type": "Answer", "text": "판매수수료 2.73%(부가세 별도)와 매출 등급별 주문관리수수료 1.947~3.63%(부가세 포함)가 붙습니다. 합치면 약 4.9~6.4%입니다." }
+        },
+        {
+          "@type": "Question",
+          "name": "마진율은 판매가 기준인가요, 원가 기준인가요?",
+          "acceptedAnswer": { "@type": "Answer", "text": "이 계산기의 마진율은 부가세를 제외한 매출(공급가액) 대비 순수익입니다. 유통업에서 흔히 쓰는 매출이익률과 같은 기준입니다." }
+        },
+        {
+          "@type": "Question",
+          "name": "매출연동수수료 2%는 어디로 갔나요?",
+          "acceptedAnswer": { "@type": "Answer", "text": "2025년 6월 2일 결제 건부터 폐지되고 모든 판매에 붙는 판매수수료(2.73%)로 통합됐습니다. 예전 자료의 '판매수수료 + 매출연동수수료 2%' 계산은 지금 맞지 않습니다." }
+        },
+        {
+          "@type": "Question",
+          "name": "간이과세자도 이 계산기를 쓸 수 있나요?",
+          "acceptedAnswer": { "@type": "Answer", "text": "네. 다만 이 계산기는 일반과세자 기준으로 매입세액을 공제합니다. 간이과세자는 매입세액 공제가 제한되어 부가세가 비용으로 남으므로, 부가세 납부 예상액만큼 순수익이 더 줄어든다고 보면 됩니다." }
+        }
+      ]
+    },
+    {
+      "@type": "BreadcrumbList",
+      "itemListElement": [
+        { "@type": "ListItem", "position": 1, "name": "생활계산소", "item": "https://hookes0215-eng.github.io/life-calc-kr/" },
+        { "@type": "ListItem", "position": 2, "name": "판매 마진 계산기", "item": "https://hookes0215-eng.github.io/life-calc-kr/margin.html" }
+      ]
+    }
+  ]
+}
+</script>
+</head>
+<body data-calc="margin">
+<a class="skip-link" href="#main">본문 바로가기</a>
+
+<header class="site-header">
+  <div class="wrap header-inner">
+    <a class="brand" href="index.html"><span class="brand-mark">계</span><span>생활계산소</span></a>
+    <nav class="site-nav" aria-label="주요 계산기">
+      <a href="salary.html">실수령액</a>
+      <a href="unemployment.html">실업급여</a>
+      <a href="loan.html">대출이자</a>
+      <a href="car-tax.html">자동차세</a>
+      <a href="margin.html">판매마진</a>
+      <a href="about.html">소개</a>
+    </nav>
+  </div>
+</header>
+
+<main id="main">
+  <div class="wrap">
+    <nav class="breadcrumbs" aria-label="위치"><a href="index.html">홈</a> › 판매 마진</nav>
+
+    <div class="page-head">
+      <h1>판매 마진·부가세 계산기</h1>
+      <p class="sub">판매가에서 수수료와 원가, 배송비를 빼고 남는 돈이 얼마인지 계산합니다. 부가세를 제외한 실제 손익과 손익분기 판매가까지 함께 보여 줍니다.</p>
+    </div>
+
+    <div class="calc-shell">
+      <form class="panel" id="calcForm" autocomplete="off">
+        <p class="panel-title">판매 조건</p>
+
+        <div class="field-row">
+          <div class="field">
+            <label for="price">판매가 (부가세 포함)</label>
+            <div class="input-wrap">
+              <input type="text" id="price" value="29,900" inputmode="numeric">
+              <span class="unit">원</span>
+            </div>
+          </div>
+          <div class="field">
+            <label for="shippingFee">배송비 (고객 부담)</label>
+            <div class="input-wrap">
+              <input type="text" id="shippingFee" value="3,000" inputmode="numeric">
+              <span class="unit">원</span>
+            </div>
+          </div>
+        </div>
+
+        <div class="field-row">
+          <div class="field">
+            <label for="cost">매입가 (부가세 포함)</label>
+            <div class="input-wrap">
+              <input type="text" id="cost" value="12,000" inputmode="numeric">
+              <span class="unit">원</span>
+            </div>
+          </div>
+          <div class="field">
+            <label for="realShipping">실제 배송비</label>
+            <div class="input-wrap">
+              <input type="text" id="realShipping" value="3,000" inputmode="numeric">
+              <span class="unit">원</span>
+            </div>
+          </div>
+        </div>
+
+        <div class="field-row">
+          <div class="field">
+            <label for="salesFeeRate">판매수수료율</label>
+            <div class="input-wrap">
+              <input type="text" id="salesFeeRate" value="2.73" inputmode="decimal">
+              <span class="unit">%</span>
+            </div>
+            <p class="hint">스마트스토어 일반 유입 2.73%, 마케팅 링크 0.91%</p>
+          </div>
+          <div class="field">
+            <label for="mgmtGrade">주문관리수수료 등급</label>
+            <div class="input-wrap">
+              <select id="mgmtGrade" style="padding-right:16px">
+                <option value="zero" selected>영세 (3억 이하) 1.947%</option>
+                <option value="small1">중소1 (3~5억) 2.563%</option>
+                <option value="small2">중소2 (5~10억) 2.728%</option>
+                <option value="small3">중소3 (10~30억) 3.003%</option>
+                <option value="normal">일반 (30억 이상) 3.63%</option>
+              </select>
+            </div>
+          </div>
+        </div>
+
+        <div class="field">
+          <label for="other">기타 비용 (포장·광고 등)</label>
+          <div class="input-wrap">
+            <input type="text" id="other" value="0" inputmode="numeric">
+            <span class="unit">원</span>
+          </div>
+        </div>
+      </form>
+
+      <section class="result-panel" aria-live="polite">
+        <div class="result-head">
+          <div class="label">건당 순수익 (부가세 제외 기준)</div>
+          <p class="big-number" id="netProfit">0원</p>
+          <div class="result-sub" id="marginRate">마진율 0%</div>
+        </div>
+        <div class="result-body">
+          <div style="height:8px;background:#eef1f5;border-radius:999px;overflow:hidden;margin:6px 0 18px">
+            <div id="profitGauge" style="height:100%;width:0;background:#0c7a6e;transition:width .25s ease"></div>
+          </div>
+          <table class="kv">
+            <tbody>
+              <tr><th>결제 금액 (판매가+배송비)</th><td id="payment">0원</td></tr>
+              <tr><th>공급가액 (부가세 제외)</th><td id="supply">0원</td></tr>
+              <tr><th>판매수수료</th><td id="salesFee">0원</td></tr>
+              <tr><th>주문관리수수료</th><td id="mgmtFee">0원</td></tr>
+              <tr><th>정산 예정액</th><td id="settlement">0원</td></tr>
+              <tr><th>매입원가 (부가세 제외)</th><td id="costSupply">0원</td></tr>
+              <tr><th>실제 배송비</th><td id="shippingCost">0원</td></tr>
+              <tr><th>부가세 납부 예상</th><td id="vatPayable">0원</td></tr>
+              <tr class="total"><th>손익분기 판매가</th><td id="bep">0원</td></tr>
+            </tbody>
+          </table>
+          <p class="note" style="margin:14px 0 0" id="profitWarn" hidden><strong>손해입니다.</strong> 판매가를 올리거나 원가·배송비를 낮춰야 합니다. 아래 손익분기 판매가를 참고하세요.</p>
+          <p class="hint" id="mgmtLabel" style="margin-top:10px">영세 등급 · 1.947%</p>
+        </div>
+      </section>
+    </div>
+
+    <div class="ad-slot" aria-hidden="true"><!-- 광고 영역 --></div>
+
+    <section class="prose">
+      <h2>스마트스토어 수수료, 지금은 두 층입니다</h2>
+      <p>2025년 6월 2일 결제 건부터 수수료 체계가 바뀌었습니다. 예전에는 네이버쇼핑을 거친 주문에만 매출연동수수료 약 2%가 붙었지만, 지금은 <strong>모든 판매에 판매수수료</strong>가 붙고 <strong>결제 대행 수수료(주문관리수수료)</strong>가 등급별로 더해집니다.</p>
+      <div class="table-wrap">
+        <table class="data">
+          <thead><tr><th>수수료</th><th>요율</th><th>부가세</th></tr></thead>
+          <tbody>
+            <tr><td>판매수수료 (스마트스토어 일반 유입)</td><td class="num">2.73%</td><td>별도 (실제 3.003%)</td></tr>
+            <tr><td>판매수수료 (판매자 마케팅 링크 유입)</td><td class="num">0.91%</td><td>별도 (실제 1.001%)</td></tr>
+            <tr><td>주문관리수수료 (영세, 연 3억 이하)</td><td class="num">1.947%</td><td>포함</td></tr>
+            <tr><td>주문관리수수료 (일반, 연 30억 이상)</td><td class="num">3.63%</td><td>포함</td></tr>
+          </tbody>
+        </table>
+      </div>
+      <p>둘을 합치면 대략 <strong>4.9~6.4%</strong>입니다. 여기서 놓치기 쉬운 것이 부가세 처리입니다. 판매수수료 2.73%는 부가세 별도 요율이라 실제로는 3.003%가 빠져나가고, 주문관리수수료는 요율 자체에 부가세가 포함되어 있습니다. 이 차이를 무시하면 마진이 1%포인트 가까이 어긋납니다.</p>
+
+      <h2>부가세를 빼야 진짜 마진이 보입니다</h2>
+      <p>판매가 29,900원은 소비자가 낸 금액이고, 그 안에 부가세 10%가 들어 있습니다. 사업자의 매출은 부가세를 제외한 <strong>공급가액 27,181원</strong>이고, 여기서 원가와 비용을 빼야 실제 이익이 나옵니다.</p>
+      <ul>
+        <li><strong>일반과세자</strong> — 매출세액에서 매입세액(원가·배송비·수수료에 포함된 부가세)을 빼고 납부합니다. 이 계산기는 이 구조를 반영해 부가세를 비용에서 제외합니다.</li>
+        <li><strong>간이과세자</strong> — 매입세액 공제가 제한되어 부가세가 사실상 비용으로 남습니다. 표시된 부가세 납부 예상액만큼 순수익이 더 줄어든다고 보세요.</li>
+        <li><strong>면세사업자</strong> — 부가세가 없으므로 판매가 전액이 매출입니다. 대신 매입 부가세도 돌려받지 못합니다.</li>
+      </ul>
+
+      <h2>가격을 정할 때 확인할 세 가지</h2>
+      <p><strong>첫째, 손익분기 판매가.</strong> 위 계산기의 손익분기 판매가는 순수익이 0이 되는 가격입니다. 이보다 낮게 팔면 배송비를 낼수록 손해가 커집니다. 29,900원 상품(원가 12,000원, 배송비 3,000원, 영세 등급)이라면 약 19,000원 안팎이 손익분기점입니다.</p>
+      <p><strong>둘째, 반품·교환 비용.</strong> 반품률이 5%라면 건당 수익에서 반품 배송비와 재고 손실을 미리 빼 두어야 합니다. 반품이 많은 카테고리라면 기타 비용에 반품률 × 왕복 배송비를 넣어 보세요.</p>
+      <p><strong>셋째, 광고비.</strong> 쇼핑검색광고로 들어온 주문은 판매수수료가 0.91%로 낮아지지만 클릭 비용이 따로 나갑니다. 광고 한 건당 비용을 기타 비용에 넣으면 실제 마진이 보입니다.</p>
+
+      <h2>자주 묻는 질문</h2>
+
+      <details class="faq">
+        <summary>스마트스토어 수수료는 총 몇 %인가요?</summary>
+        <div class="faq-body">
+          <p>판매수수료 2.73%(부가세 별도, 실제 3.003%)와 매출 등급별 주문관리수수료 1.947~3.63%(부가세 포함)가 붙습니다. 합치면 약 4.9~6.4%이고, 마케팅 링크로 유입된 주문은 판매수수료가 0.91%로 낮아져 2.9~4.6% 수준이 됩니다.</p>
+        </div>
+      </details>
+
+      <details class="faq">
+        <summary>마진율은 판매가 기준인가요, 원가 기준인가요?</summary>
+        <div class="faq-body">
+          <p>이 계산기의 마진율은 부가세를 제외한 매출(공급가액) 대비 순수익입니다. 원가 대비 수익률(마크업)과는 다릅니다. 예를 들어 원가 12,000원에 16,000원을 남기면 마진율은 약 37%지만, 마크업은 133%가 됩니다.</p>
+        </div>
+      </details>
+
+      <details class="faq">
+        <summary>매출연동수수료 2%는 어디로 갔나요?</summary>
+        <div class="faq-body">
+          <p>2025년 6월 2일 결제 건부터 폐지되고, 모든 판매에 붙는 판매수수료로 통합됐습니다. 예전 글의 "판매수수료 + 매출연동수수료 2%" 계산식은 지금 적용되지 않습니다.</p>
+        </div>
+      </details>
+
+      <details class="faq">
+        <summary>간이과세자도 이 계산기를 쓸 수 있나요?</summary>
+        <div class="faq-body">
+          <p>네. 다만 이 계산기는 일반과세자 기준으로 매입세액을 공제합니다. 간이과세자는 매입세액 공제가 제한되어 부가세가 비용으로 남으므로, 표시된 부가세 납부 예상액만큼 순수익이 더 줄어든다고 보면 됩니다. 정확한 신고는 세무사와 상담하세요.</p>
+        </div>
+      </details>
+
+      <h2>함께 쓰면 좋은 계산기</h2>
+      <p>판매 수익이 생기면 <a href="salary.html">연봉 실수령액 계산기</a>로 세후 소득을, 사업 자금을 빌렸다면 <a href="loan.html">대출 이자 계산기</a>로 상환 부담을 함께 확인해 보세요.</p>
+    </section>
+  </div>
+</main>
+
+<footer class="site-footer">
+  <div class="wrap footer-grid">
+    <div>
+      <div class="footer-brand">생활계산소</div>
+      <p>계산 결과는 참고용입니다. 실제 정산·세액은 플랫폼 정책과 세무 신고 내역에 따라 달라집니다.</p>
+    </div>
+    <div>
+      <h4>계산기</h4>
+      <a href="salary.html">연봉 실수령액</a>
+      <a href="unemployment.html">실업급여</a>
+      <a href="loan.html">대출 이자</a>
+      <a href="car-tax.html">자동차세·연납</a>
+      <a href="margin.html">판매 마진·부가세</a>
+    </div>
+    <div>
+      <h4>사이트</h4>
+      <a href="about.html">소개·계산 기준</a>
+      <a href="privacy.html">개인정보처리방침</a>
+      <p>최종 확인: 2026년 12월 9일</p>
+    </div>
+  </div>
+</footer>
+
+<script src="assets/calc-core.js"></script>
+<script src="assets/app.js"></script>
+</body>
+</html>

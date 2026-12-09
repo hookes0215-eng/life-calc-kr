@@ -1,0 +1,142 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>소개·계산 기준 | 생활계산소</title>
+<meta name="description" content="생활계산소가 어떤 근거로 계산하는지, 어떤 부분이 근사치인지, 출처는 무엇인지 정리했습니다. 2026년 12월 기준 법령·고시를 확인해 반영했습니다.">
+<link rel="canonical" href="https://hookes0215-eng.github.io/life-calc-kr/about.html">
+<meta name="robots" content="index,follow">
+<meta name="theme-color" content="#1f56d6">
+<meta property="og:type" content="website">
+<meta property="og:site_name" content="생활계산소">
+<meta property="og:title" content="소개·계산 기준 | 생활계산소">
+<meta property="og:description" content="계산 근거와 출처, 한계를 투명하게 공개합니다.">
+<meta property="og:url" content="https://hookes0215-eng.github.io/life-calc-kr/about.html">
+<link rel="stylesheet" href="assets/style.css">
+</head>
+<body>
+<a class="skip-link" href="#main">본문 바로가기</a>
+
+<header class="site-header">
+  <div class="wrap header-inner">
+    <a class="brand" href="index.html"><span class="brand-mark">계</span><span>생활계산소</span></a>
+    <nav class="site-nav" aria-label="주요 계산기">
+      <a href="salary.html">실수령액</a>
+      <a href="unemployment.html">실업급여</a>
+      <a href="loan.html">대출이자</a>
+      <a href="car-tax.html">자동차세</a>
+      <a href="margin.html">판매마진</a>
+      <a href="about.html">소개</a>
+    </nav>
+  </div>
+</header>
+
+<main id="main">
+  <div class="wrap">
+    <nav class="breadcrumbs" aria-label="위치"><a href="index.html">홈</a> › 소개</nav>
+
+    <div class="page-head">
+      <h1>소개와 계산 기준</h1>
+      <p class="sub">숫자를 보여 주는 사이트라면, 그 숫자가 어디서 왔는지 말할 수 있어야 한다고 생각합니다. 이 페이지는 계산기의 근거와 한계를 정리한 문서입니다.</p>
+    </div>
+
+    <section class="prose">
+      <h2>왜 이 사이트를 만들었나</h2>
+      <p>연봉 협상, 이직, 대출, 차량 구입, 온라인 판매는 모두 "얼마가 남는가"를 먼저 따져야 하는 일입니다. 그런데 관련 계산기는 곳곳에 흩어져 있고, 오래된 요율을 그대로 쓰는 경우도 많습니다. 2026년에는 국민연금 보험료율이 9.5%로 오르고 실업급여 상한액이 7년 만에 바뀌는 등 숫자가 여러 개 달라졌는데, 작년 기준으로 계산하면 월급 실수령액이 몇만 원씩 어긋납니다.</p>
+      <p>그래서 계산기마다 <strong>적용 연도를 선택</strong>할 수 있게 하고, <strong>공제 내역을 항목별로</strong> 보여 주며, <strong>계산 공식과 근거</strong>를 같은 페이지에 적었습니다. 결과 숫자만 믿고 쓰는 것이 아니라, 어디를 확인해야 하는지 알 수 있도록 만든 것입니다.</p>
+
+      <h2>계산 원칙</h2>
+      <ul>
+        <li><strong>법령·고시를 우선합니다.</strong> 요율과 한도는 법령, 고시, 위원회 의결 자료를 기준으로 삼았고, 확정되지 않은 값(정부안, 입법예고)은 본문과 계산기에 그 상태를 표시했습니다.</li>
+        <li><strong>근사치는 근사치라고 밝힙니다.</strong> 소득세는 근로소득공제·인적공제·보험료공제·근로소득세액공제·표준세액공제만 반영한 간이 추정입니다. 카드·의료비·연금저축 공제는 넣지 않았습니다.</li>
+        <li><strong>입력값은 브라우저 밖으로 나가지 않습니다.</strong> 모든 계산은 방문자의 기기에서 자바스크립트로 실행됩니다. 서버로 전송하거나 저장하지 않습니다.</li>
+        <li><strong>과장하지 않습니다.</strong> "정확한 수령액"이 아니라 "예상 금액"이라고 씁니다. 실제 금액은 관계 기관의 결정과 고지로 확정됩니다.</li>
+      </ul>
+
+      <h2>계산기별 근거</h2>
+
+      <h3>연봉 실수령액</h3>
+      <ul>
+        <li>국민연금 2026년 9.5%(근로자 4.75%), 2027년 10%(근로자 5.0%) — 2025년 국민연금법 개정(2033년 13%까지 단계 인상)</li>
+        <li>건강보험 7.19%(근로자 3.595%) — 보건복지부 2026년 건강보험료율 결정, 2027년 동결</li>
+        <li>장기요양 0.9448%(건강보험료의 13.14%) → 2027년 0.9994%(13.90%) — 장기요양위원회 의결</li>
+        <li>고용보험 1.8%(근로자 0.9%), 2027년 2.0%(근로자 1.0%)는 정부안</li>
+        <li>소득세 — 소득세법 제47조(근로소득공제), 제55조(세율), 제59조(근로소득세액공제), 제59조의4(표준세액공제)</li>
+        <li>국민연금 기준소득월액 상·하한 41만~659만원(2026년 7월~2027년 6월)</li>
+      </ul>
+
+      <h3>실업급여</h3>
+      <ul>
+        <li>구직급여일액 = 평균임금의 60%, 상한 68,100원, 하한 최저임금 × 1일 소정근로시간 × 80%</li>
+        <li>2026년 최저임금 10,320원 → 하한 66,048원, 2027년 10,700원 → 하한 68,480원</li>
+        <li>소정급여일수 — 고용보험법 제50조 및 별표 1</li>
+        <li>2027년 상한액 연동(하한의 103%) 개정안은 입법예고 단계로, 계산에는 반영하지 않았습니다.</li>
+      </ul>
+
+      <h3>대출 이자</h3>
+      <ul>
+        <li>원리금균등·원금균등·만기일시의 표준 상환 공식</li>
+        <li>금리는 만기까지 고정, 중도상환·금리변동·부대비용은 반영하지 않음</li>
+      </ul>
+
+      <h3>자동차세</h3>
+      <ul>
+        <li>지방세법 제127조 — 비영업용 승용차 cc당 80원(1,000cc 이하), 140원(1,600cc 이하), 200원(1,600cc 초과), 전기·수소 연 10만원</li>
+        <li>차령 경감 — 3년차 5%부터 매년 5%p, 최대 50%(12년 이상), 지방세법 시행령 제122조</li>
+        <li>지방교육세 — 자동차세액의 30%(지방세법 제151조)</li>
+        <li>연납 공제 — 지방세법 제128조 제3항, 시행령 제125조 제6항(연 5%, 남은 기간 일할)</li>
+      </ul>
+
+      <h3>판매 마진</h3>
+      <ul>
+        <li>스마트스토어 판매수수료 2.73%(부가세 별도), 마케팅 링크 유입 0.91% — 2025년 6월 2일 개편 기준</li>
+        <li>주문관리수수료 — 연 매출 등급별 1.947~3.63%(부가세 포함)</li>
+        <li>부가세 10%, 일반과세자의 매입세액 공제 구조 반영</li>
+      </ul>
+
+      <h2>알아 두실 한계</h2>
+      <ul>
+        <li>소득세는 회사가 적용하는 근로소득 간이세액표와 다를 수 있습니다. 부양가족 수, 비과세 항목, 상여 지급 시점에 따라 매달 공제액이 달라집니다.</li>
+        <li>4대보험료는 회사가 신고한 보수월액을 기준으로 부과되므로, 실제 급여와 기준액이 다르면 차이가 납니다.</li>
+        <li>자동차세는 지자체 조례로 세율을 올린 경우, 신규 등록·양도 시 일할 계산, 감면 대상 여부를 반영하지 않습니다.</li>
+        <li>실업급여는 수급 자격 심사, 대기기간, 반복 수급 감액, 조기재취업수당 등 실제 지급 구조를 모두 반영하지 않은 모의 계산입니다.</li>
+        <li>판매 마진은 플랫폼 정책과 세무 처리 방식에 따라 달라지므로, 정산 내역과 세무사 상담을 기준으로 하세요.</li>
+      </ul>
+
+      <h2>업데이트와 문의</h2>
+      <p>요율은 매년 바뀝니다. 이 사이트는 2026년 12월 9일 기준 자료로 작성되었고, 다음 항목이 확정되면 반영할 예정입니다.</p>
+      <ul>
+        <li>2027년 고용보험료율(정부안 → 시행령 확정)</li>
+        <li>2027년 실업급여 상한액 연동 시행령</li>
+        <li>2027년 국민연금 기준소득월액 상·하한(2027년 7월 적용)</li>
+      </ul>
+      <p>계산이 이상하거나 근거가 궁금한 부분은 <a href="https://github.com/hookes0215-eng/life-calc-kr/issues" rel="noopener">GitHub 저장소의 이슈</a>로 알려 주세요. 확인 후 계산기와 본문에 반영하겠습니다.</p>
+    </section>
+  </div>
+</main>
+
+<footer class="site-footer">
+  <div class="wrap footer-grid">
+    <div>
+      <div class="footer-brand">생활계산소</div>
+      <p>계산 결과는 참고용입니다. 실제 세액·보험료·수급액은 관계 기관의 고지와 결정에 따릅니다.</p>
+    </div>
+    <div>
+      <h4>계산기</h4>
+      <a href="salary.html">연봉 실수령액</a>
+      <a href="unemployment.html">실업급여</a>
+      <a href="loan.html">대출 이자</a>
+      <a href="car-tax.html">자동차세·연납</a>
+      <a href="margin.html">판매 마진·부가세</a>
+    </div>
+    <div>
+      <h4>사이트</h4>
+      <a href="about.html">소개·계산 기준</a>
+      <a href="privacy.html">개인정보처리방침</a>
+      <p>최종 확인: 2026년 12월 9일</p>
+    </div>
+  </div>
+</footer>
+</body>
+</html>
