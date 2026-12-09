@@ -145,10 +145,10 @@
           <table class="kv">
             <tbody>
               <tr><th>세전 월급</th><td id="grossMonthly">0원</td></tr>
-              <tr><th>국민연금 (4.75%)</th><td id="pension">0원</td></tr>
+              <tr><th>국민연금 (<span id="pensionRateLabel">4.75%</span>)</th><td id="pension">0원</td></tr>
               <tr><th>건강보험 (3.595%)</th><td id="health">0원</td></tr>
               <tr><th>장기요양보험</th><td id="ltc">0원</td></tr>
-              <tr><th>고용보험 (0.9%)</th><td id="employment">0원</td></tr>
+              <tr><th>고용보험 (<span id="empRateLabel">0.90%</span>)</th><td id="employment">0원</td></tr>
               <tr><th>4대보험 합계</th><td id="insuranceTotal">0원</td></tr>
               <tr><th>소득세</th><td id="incomeTax">0원</td></tr>
               <tr><th>지방소득세</th><td id="localTax">0원</td></tr>
@@ -225,7 +225,7 @@
       <h3>3단계 — 세율 적용과 세액공제</h3>
       <p>과세표준에 기본세율(6~45%)을 곱해 산출세액을 구한 뒤, 근로소득세액공제를 뺍니다. 산출세액 130만원 이하는 55%, 초과분은 30%를 공제하되 총급여에 따라 한도가 74만원에서 20만원까지 내려갑니다. 여기에 표준세액공제 13만원을 적용하고, 남은 금액의 10%를 지방소득세로 더합니다.</p>
 
-      <h2>연봉별 월 실수령액 (2026년 기준)</h2>
+      <h2>연봉별 월 실수령액 (<span id="tableYearLabel">2026</span>년 기준)</h2>
       <p>아래 표는 부양가족 1명(본인), 월 비과세 20만원을 가정한 값입니다. 위 계산기에서 조건을 바꾸면 즉시 다시 계산됩니다.</p>
       <div class="table-wrap">
         <table class="data">

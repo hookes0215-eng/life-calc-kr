@@ -53,7 +53,7 @@
   function initSalary() {
     var form = $('calcForm');
     if (!form) { return; }
-    ['annualSalary', 'dependents', 'nonTaxable'].forEach(function (id) { attachNumberFormat($(id)); });
+    ['annualSalary', 'nonTaxable'].forEach(function (id) { attachNumberFormat($(id)); });
 
     function render() {
       var dependents = Math.max(1, val('dependents') || 1);
@@ -91,6 +91,9 @@
       setText('localTaxYear', money(r.localTax));
       setText('yearLabel', r.rates.label);
       setText('yearNote', r.rates.note);
+      setText('pensionRateLabel', (r.rates.pension * 100).toFixed(2) + '%');
+      setText('empRateLabel', (r.rates.employment * 100).toFixed(2) + '%');
+      setText('tableYearLabel', String(r.year));
 
       var rows = L.salaryTable(input).map(function (row) {
         return '<tr><td>연봉 ' + plain(row.annual / 10000) + '만원</td>' +
@@ -112,7 +115,7 @@
   function initUnemployment() {
     var form = $('calcForm');
     if (!form) { return; }
-    ['monthlyWage', 'insuredYears', 'dailyHours'].forEach(function (id) { attachNumberFormat($(id)); });
+    ['monthlyWage'].forEach(function (id) { attachNumberFormat($(id)); });
 
     function render() {
       var r = L.unemployment({
@@ -126,7 +129,8 @@
       setText('dailyBenefit', money(r.daily));
       setText('benefitDays', r.days + '일');
       setText('totalBenefit', money(r.total));
-      setText('monthlyBenefit', money(r.monthlyApprox) + ' (30일 기준)');
+      setText('monthlyBenefit', money(r.monthlyApprox));
+      setText('totalBenefitRow', money(r.total) + ' (' + r.days + '일)');
       setText('avgDaily', money(r.avgDaily));
       setText('capDaily', money(r.capDaily));
       setText('floorDaily', money(r.floorDaily));
@@ -155,7 +159,7 @@
   function initLoan() {
     var form = $('calcForm');
     if (!form) { return; }
-    ['principal', 'annualRate', 'loanYears'].forEach(function (id) { attachNumberFormat($(id)); });
+    ['principal', 'annualRate'].forEach(function (id) { attachNumberFormat($(id)); });
 
     var NAMES = { equalPayment: '원리금균등분할상환', equalPrincipal: '원금균등분할상환', bullet: '만기일시상환' };
 
@@ -227,7 +231,7 @@
   function initCarTax() {
     var form = $('calcForm');
     if (!form) { return; }
-    ['cc', 'regYear'].forEach(function (id) { attachNumberFormat($(id)); });
+    ['cc'].forEach(function (id) { attachNumberFormat($(id)); });
 
     var PREPAY_LABEL = { none: '연납 안 함', jan: '1월 연납', mar: '3월 연납', jun: '6월 연납', sep: '9월 연납' };
 
@@ -246,8 +250,8 @@
       setText('eduTax', money(r.edu));
       setText('annualBase', money(r.annualBase));
       setText('ccRate', r.ev ? '정액 10만원' : plain(r.ccRate) + '원/cc');
-      setText('carAge', r.age1 + '년 (2기분 ' + r.age2 + '년)');
-      setText('reductionRate', r.ev ? '해당 없음' : pct(r.reduction1, 0) + ' (2기분 ' + pct(r.reduction2, 0) + ')');
+      setText('carAge', r.age1 === r.age2 ? r.age1 + '년' : r.age1 + '년 (2기분 ' + r.age2 + '년)');
+      setText('reductionRate', r.ev ? '해당 없음' : (r.reduction1 === r.reduction2 ? pct(r.reduction1, 0) : pct(r.reduction1, 0) + ' (2기분 ' + pct(r.reduction2, 0) + ')'));
       setText('firstPeriod', money(r.base1));
       setText('secondPeriod', money(r.base2));
       setText('prepayLabel', PREPAY_LABEL[r.prepay] || '연납 안 함');
