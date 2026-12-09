@@ -50,6 +50,20 @@ L.salaryTax({ annualSalary: 40000000, dependents: 1, monthlyNonTaxable: 200000, 
 
 GitHub Pages(`main` 브랜치 루트)로 배포합니다. `.nojekyll` 파일이 있어 Jekyll 처리를 건너뜁니다.
 
+1. 저장소 → Settings → Pages
+2. Build and deployment → Source: **Deploy from a branch**
+3. Branch: **main**, 폴더: **/ (root)** → Save
+4. 1~2분 뒤 https://hookes0215-eng.github.io/life-calc-kr/ 확인
+
+### 커스텀 도메인 연결 (애드센스 승인을 위해 권장)
+
+`github.io` 하위 주소는 애드센스 승인이 어렵습니다. 도메인을 준비했다면:
+
+1. DNS에 `CNAME` 레코드 추가: `www` → `hookes0215-eng.github.io` (루트 도메인은 A 레코드 185.199.108.153 등)
+2. 저장소 Settings → Pages → Custom domain 입력 후 Save, **Enforce HTTPS** 체크
+3. 저장소 루트에 `CNAME` 파일이 자동 생성됩니다. `sitemap.xml`, `robots.txt`, 각 페이지의 `canonical`·`og:url` 주소를 새 도메인으로 바꿉니다.
+4. 애드센스 승인 후 `ads.txt`(`google.com, pub-XXXXXXXX, DIRECT, f08c47fec0942fa0`)를 루트에 추가합니다.
+
 ## 주의
 
 계산 결과는 참고용 근사치입니다. 실제 세액·보험료·수급액·고지액은 관계 기관의 결정과 고지에 따릅니다. 자세한 근거와 한계는 `about.html`에 정리되어 있습니다.
