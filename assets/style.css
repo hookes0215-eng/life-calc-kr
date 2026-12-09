@@ -268,10 +268,10 @@ details.faq .faq-body p:last-child { margin-bottom: 0; }
   font-size: .72rem; font-weight: 750; color: var(--amber); background: var(--amber-soft);
   border-radius: 999px; padding: 3px 9px; letter-spacing: .01em;
 }
-.pick-lead { font-size: .9rem; color: var(--muted); margin: 0 0 14px; }
+.pick-lead { font-size: .9rem; color: var(--muted); margin: 0 0 14px; word-break: keep-all; }
 .pick-grid { display: grid; gap: 10px; grid-template-columns: repeat(auto-fit, minmax(200px, 1fr)); }
 .pick-card {
-  display: flex; flex-direction: column; gap: 4px; padding: 14px 15px;
+  display: flex; flex-direction: column; gap: 4px; padding: 14px 15px; word-break: keep-all;
   background: var(--surface-alt); border: 1px solid var(--line); border-radius: var(--radius-sm);
   color: var(--text); transition: transform .16s ease, border-color .16s ease, background .16s ease;
 }
@@ -286,7 +286,7 @@ details.faq .faq-body p:last-child { margin-bottom: 0; }
 .pick-more { margin: 12px 0 0; font-size: .86rem; font-weight: 600; }
 .pick-disclosure {
   margin: 12px 0 0; padding-top: 11px; border-top: 1px dashed var(--line);
-  font-size: .78rem; color: var(--muted-2); line-height: 1.6;
+  font-size: .8rem; color: var(--muted); line-height: 1.6; word-break: keep-all;
 }
 
 /* ── 푸터 ─────────────────────────────── */
