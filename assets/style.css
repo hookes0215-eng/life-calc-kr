@@ -256,6 +256,39 @@ details.faq .faq-body p:last-child { margin-bottom: 0; }
 .ad-slot { margin: 30px 0; }
 .ad-slot:empty { display: none; }
 
+/* ── 추천 용품 (쿠팡 파트너스) ──────────── */
+.pick-section {
+  max-width: 760px; margin: 30px 0 8px; padding: 20px 20px 16px;
+  background: var(--surface); border: 1px solid var(--line);
+  border-radius: var(--radius); box-shadow: var(--shadow-soft);
+}
+.pick-head { display: flex; align-items: center; flex-wrap: wrap; gap: 8px; margin-bottom: 6px; }
+.pick-head h2 { margin: 0; font-size: clamp(1.1rem, 2.8vw, 1.28rem); }
+.pick-tag {
+  font-size: .72rem; font-weight: 750; color: var(--amber); background: var(--amber-soft);
+  border-radius: 999px; padding: 3px 9px; letter-spacing: .01em;
+}
+.pick-lead { font-size: .9rem; color: var(--muted); margin: 0 0 14px; }
+.pick-grid { display: grid; gap: 10px; grid-template-columns: repeat(auto-fit, minmax(200px, 1fr)); }
+.pick-card {
+  display: flex; flex-direction: column; gap: 4px; padding: 14px 15px;
+  background: var(--surface-alt); border: 1px solid var(--line); border-radius: var(--radius-sm);
+  color: var(--text); transition: transform .16s ease, border-color .16s ease, background .16s ease;
+}
+.pick-card:hover {
+  text-decoration: none; transform: translateY(-2px);
+  border-color: var(--brand); background: var(--brand-soft);
+}
+.pick-rank { font-size: .72rem; font-weight: 800; color: var(--brand); letter-spacing: .06em; }
+.pick-name { font-size: .93rem; font-weight: 700; line-height: 1.45; }
+.pick-desc { font-size: .82rem; color: var(--muted); line-height: 1.6; }
+.pick-cta { margin-top: auto; padding-top: 6px; font-size: .82rem; font-weight: 700; color: var(--brand); }
+.pick-more { margin: 12px 0 0; font-size: .86rem; font-weight: 600; }
+.pick-disclosure {
+  margin: 12px 0 0; padding-top: 11px; border-top: 1px dashed var(--line);
+  font-size: .78rem; color: var(--muted-2); line-height: 1.6;
+}
+
 /* ── 푸터 ─────────────────────────────── */
 .site-footer { margin-top: 60px; border-top: 1px solid var(--line); background: var(--surface); padding: 34px 0 46px; }
 .footer-grid { display: grid; gap: 22px; grid-template-columns: 1.4fr 1fr 1fr; font-size: .88rem; }
