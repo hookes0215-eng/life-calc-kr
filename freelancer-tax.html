@@ -1,0 +1,681 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>N잡·배달·프리랜서 3.3% 세후 실수령·종소세 환급 계산기 | 생활계산소 (2026년 기준)</title>
+<meta name="description" content="3.3%(소득세 3% + 지방소득세 0.3%) 원천징수 후 실수령액과 세후→세전 청구금액 역산, 업종별 단순경비율(2025년 귀속)로 5월 종합소득세 환급·추가납부 예상액, 이번 달 건별 수입 메모를 한 번에 계산합니다.">
+<link rel="canonical" href="https://hookes0215-eng.github.io/life-calc-kr/freelancer-tax.html">
+<meta name="theme-color" content="#1f56d6">
+<style>
+:root{--blue:#1f56d6;--blue-d:#1744ab;--blue-l:#eef3ff;--ink:#1b2430;--mute:#5d6b7c;--line:#e3e8ef;--bg:#f4f6fa;--warn:#c0392b;--ok:#0f7b4b;--yellow:#fff8e1;--yellow-b:#f0d98a}
+*{box-sizing:border-box}
+html{-webkit-text-size-adjust:100%}
+body{margin:0;background:var(--bg);color:var(--ink);font-family:-apple-system,"Apple SD Gothic Neo","Malgun Gothic",sans-serif;line-height:1.6;font-size:16px;word-break:keep-all}
+.navbar{background:#fff;border-bottom:1px solid var(--line);position:sticky;top:0;z-index:10}
+.topnav{max-width:720px;margin:0 auto;overflow-x:auto;white-space:nowrap;-webkit-overflow-scrolling:touch;padding:0 6px}
+.topnav a{display:inline-block;padding:14px 13px 11px;color:var(--mute);text-decoration:none;font-size:15px;border-bottom:3px solid transparent}
+.topnav a:hover{color:var(--blue)}
+.topnav a.on{font-weight:800;color:var(--blue);background:var(--blue-l);border-bottom-color:var(--blue)}
+.wrap{max-width:720px;margin:0 auto;padding:18px 14px 40px}
+.eyebrow{margin:6px 0 0;color:var(--blue);font-weight:700;font-size:14px}
+h1{margin:2px 0 6px;font-size:26px;line-height:1.3}
+.lead{margin:0 0 16px;color:var(--mute);font-size:15px}
+.card{background:#fff;border:1px solid var(--line);border-radius:16px;padding:18px 16px;margin:0 0 14px;box-shadow:0 1px 3px rgba(20,40,80,.05)}
+.card h2{margin:0 0 12px;font-size:18px}
+.field{margin:0 0 16px}
+.field:last-child{margin-bottom:0}
+.field label,.field .lab{display:block;font-weight:700;font-size:15px;margin:0 0 6px}
+.field .opt{font-weight:400;color:var(--mute);font-size:13px}
+.field .help{margin:5px 0 0;color:var(--mute);font-size:13px}
+input[type=text],input[type=date],select{width:100%;font:inherit;font-size:20px;padding:13px 14px;border:1.5px solid #c9d2df;border-radius:12px;background:#fff;color:var(--ink);min-height:52px;-webkit-appearance:none;appearance:none}
+select{background-image:linear-gradient(45deg,transparent 50%,#667 50%),linear-gradient(135deg,#667 50%,transparent 50%);background-position:calc(100% - 22px) 22px,calc(100% - 16px) 22px;background-size:6px 6px;background-repeat:no-repeat;padding-right:38px}
+input:focus,select:focus{outline:3px solid rgba(31,86,214,.25);border-color:var(--blue)}
+input.invalid{border-color:var(--warn);background:#fff6f5}
+.err{color:var(--warn);font-size:14px;font-weight:600;margin:5px 0 0;min-height:0}
+.err:empty{display:none}
+.unit-wrap{position:relative}
+.unit-wrap input{padding-right:48px}
+.unit-wrap .u{position:absolute;right:14px;top:50%;transform:translateY(-50%);color:var(--mute);font-size:16px;pointer-events:none}
+.seg{display:flex;gap:6px;background:#eef1f6;padding:4px;border-radius:12px}
+.seg label{flex:1;margin:0;text-align:center;padding:11px 6px;border-radius:9px;cursor:pointer;font-weight:700;color:var(--mute);font-size:16px}
+.seg input{position:absolute;opacity:0;pointer-events:none}
+.seg label.on{background:#fff;color:var(--blue);box-shadow:0 1px 3px rgba(0,0,0,.12)}
+.check{display:flex;align-items:center;gap:12px;font-size:17px;font-weight:700;padding:12px 14px;border:1.5px solid #c9d2df;border-radius:12px;cursor:pointer}
+.check input{width:26px;height:26px;flex:none;accent-color:var(--blue)}
+.row2{display:grid;grid-template-columns:1fr 1fr;gap:12px}
+@media(max-width:480px){.row2{grid-template-columns:1fr}}
+.result{border:2px solid var(--blue);background:linear-gradient(180deg,#f7f9ff,#fff)}
+.rlabel{font-weight:700;color:var(--mute);font-size:15px}
+.rbig{font-size:clamp(34px,10vw,52px);font-weight:800;color:var(--blue);line-height:1.2;margin:4px 0 2px;word-break:break-all;font-variant-numeric:tabular-nums}
+.rbig .unit{font-size:.5em;margin-left:4px;color:var(--ink);font-weight:700}
+.rsub{color:var(--mute);font-size:15px;margin:0 0 10px}
+.rsub strong{color:var(--ink)}
+.notice{padding:11px 13px;border-radius:10px;font-size:15px;margin:10px 0;font-weight:600}
+.notice.bad{background:#fdecea;color:#8c1d12;border:1px solid #f5c2bc}
+.notice.good{background:#e9f7ef;color:#0b5c39;border:1px solid #b9e3cc}
+.notice.info{background:var(--blue-l);color:var(--blue-d);border:1px solid #cddafb}
+.tiles{display:grid;grid-template-columns:1fr 1fr;gap:10px;margin:12px 0}
+.tile{background:#fff;border:1px solid var(--line);border-radius:12px;padding:10px 12px}
+.tile .t{color:var(--mute);font-size:13px}
+.tile .v{font-size:clamp(20px,6vw,26px);font-weight:800;font-variant-numeric:tabular-nums;word-break:break-all}
+.result h3{margin:16px 0 6px;font-size:16px}
+table.basis{width:100%;border-collapse:collapse;font-size:15px}
+table.basis th,table.basis td{padding:9px 6px;border-bottom:1px solid var(--line);text-align:left;vertical-align:top}
+table.basis th{width:42%;color:var(--mute);font-weight:600}
+table.basis td{font-weight:600;text-align:right;word-break:break-all}
+table.basis tr.hl td,table.basis tr.hl th{color:var(--ink);background:var(--blue-l)}
+ul.plain{margin:0;padding-left:20px}
+ul.plain li{margin:6px 0;font-size:15px}
+.caution{background:var(--yellow);border:1px solid var(--yellow-b);border-radius:14px;padding:16px;margin:0 0 14px}
+.caution h2{margin:0 0 8px;font-size:17px}
+.caution ul{margin:0;padding-left:20px;font-size:14.5px}
+.caution li{margin:5px 0}
+.tag{display:inline-block;font-size:12px;font-weight:700;color:#8a5a00;background:#ffecb3;border-radius:6px;padding:1px 6px;vertical-align:middle}
+.btn{font:inherit;font-size:15px;font-weight:700;padding:9px 14px;border:1.5px solid var(--blue);color:var(--blue);background:#fff;border-radius:10px;cursor:pointer;margin-top:8px}
+footer{max-width:720px;margin:0 auto;padding:0 14px 40px;color:var(--mute);font-size:13px;text-align:center}
+footer a{color:var(--blue)}
+.backlink{display:inline-block;margin:4px 0 2px;color:var(--blue);font-weight:700;font-size:15px;text-decoration:none}
+.backlink:hover{text-decoration:underline}
+.card h2 .num{display:inline-flex;align-items:center;justify-content:center;width:26px;height:26px;border-radius:50%;background:var(--blue);color:#fff;font-size:14px;margin-right:8px;vertical-align:middle}
+.sub-field{display:none}
+.sub-field.show{display:block}
+.btnrow{display:flex;flex-wrap:wrap;gap:8px;margin-top:10px}
+.btnrow .btn{margin-top:0}
+.btn.primary{background:var(--blue);color:#fff}
+.btn.danger{border-color:var(--warn);color:var(--warn)}
+.btn.small{font-size:13px;padding:6px 10px}
+.refund{color:var(--ok)!important}
+.pay{color:var(--warn)!important}
+.memo-list{list-style:none;margin:10px 0 0;padding:0}
+.memo-item{display:flex;gap:10px;align-items:flex-start;justify-content:space-between;padding:11px 4px;border-bottom:1px solid var(--line)}
+.memo-item .m-main{flex:1;min-width:0}
+.memo-item .m-top{font-size:13px;color:var(--mute)}
+.memo-item .m-client{font-weight:700;font-size:16px;word-break:break-all}
+.memo-item .m-note{font-size:13px;color:var(--mute);word-break:break-all}
+.memo-item .m-amt{text-align:right;white-space:nowrap}
+.memo-item .m-amt .a{font-weight:800;font-size:17px;font-variant-numeric:tabular-nums}
+.memo-item .m-amt .n{font-size:12.5px;color:var(--mute)}
+.memo-item .m-btns{display:flex;gap:6px;justify-content:flex-end;margin-top:4px}
+.memo-empty{color:var(--mute);font-size:15px;padding:14px 4px;text-align:center}
+.memo-total{display:grid;grid-template-columns:1fr 1fr;gap:10px;margin-top:12px}
+.month-nav{display:grid;grid-template-columns:auto 1fr auto;gap:8px;align-items:center}
+.month-nav .btn{margin-top:0;padding:10px 14px}
+input[type=month]{width:100%;font:inherit;font-size:18px;padding:11px 12px;border:1.5px solid #c9d2df;border-radius:12px;background:#fff;color:var(--ink);min-height:52px}
+textarea{width:100%;font:inherit;font-size:16px;padding:11px 12px;border:1.5px solid #c9d2df;border-radius:12px;min-height:52px;resize:vertical}
+.editing{outline:3px solid rgba(31,86,214,.25);border-radius:12px}
+@media(max-width:480px){.memo-total{grid-template-columns:1fr}}
+table.basis td{word-break:keep-all;overflow-wrap:break-word}
+table.basis th{word-break:keep-all}
+select{font-size:17px}
+.sub-note{color:var(--mute);font-weight:600}
+</style>
+</head>
+<body>
+<div class="navbar"><nav class="topnav" aria-label="계산기 메뉴"><a href="index.html">홈</a><a href="salary.html">실수령액</a><a href="unemployment.html">실업급여</a><a href="loan.html">대출이자</a><a href="car-tax.html">자동차세</a><a href="margin.html">판매마진</a><a href="freelancer-tax.html" class="on">3.3%·종소세</a><a href="about.html">소개</a></nav></div>
+<main class="wrap">
+  <a class="backlink" href="index.html">← 목록으로 돌아가기</a>
+  <p class="eyebrow">생활계산소 · 2026년 기준</p>
+  <h1>N잡·배달·프리랜서 3.3% 세후 실수령·종소세 환급 계산기</h1>
+  <p class="lead">3.3%를 떼고 받는 실수령액, 세후 금액으로 세전 청구금액 역산, 5월 종합소득세 환급·추가납부 예상액, 이번 달 건별 수입 메모까지 한 번에 확인하세요. 입력하면 바로 계산돼요.</p>
+
+  <!-- 1. 3.3% 원천징수 -->
+  <section class="card" aria-label="3.3% 원천징수 계산">
+    <h2><span class="num">1</span>3.3% 원천징수 계산</h2>
+    <div class="field">
+      <div class="seg" role="radiogroup" aria-label="계산 방향">
+        <label class="on" for="dirFwd"><input type="radio" name="dir" id="dirFwd" value="fwd" checked>세전 → 세후 실수령</label>
+        <label for="dirRev"><input type="radio" name="dir" id="dirRev" value="rev">세후 → 세전 청구금액 역산</label>
+      </div>
+    </div>
+    <div class="field">
+      <label for="wAmt" id="wAmtLabel">세전 금액 <span class="opt">(3.3% 떼기 전 지급액·청구액)</span></label>
+      <div class="unit-wrap"><input type="text" id="wAmt" class="money" inputmode="numeric" autocomplete="off" placeholder="예: 1,000,000"><span class="u">원</span></div>
+      <p class="err" id="wAmtErr" role="alert"></p>
+    </div>
+    <div class="row2">
+      <div class="field">
+        <label for="feePct">플랫폼 수수료율 <span class="opt">(선택)</span></label>
+        <div class="unit-wrap"><input type="text" id="feePct" inputmode="decimal" autocomplete="off" placeholder="0"><span class="u">%</span></div>
+        <p class="help">세전 금액 기준 비율. 원 단위 반올림.</p>
+        <p class="err" id="feePctErr" role="alert"></p>
+      </div>
+      <div class="field">
+        <label for="feeFixed">플랫폼 고정 수수료 <span class="opt">(선택)</span></label>
+        <div class="unit-wrap"><input type="text" id="feeFixed" class="money" inputmode="numeric" autocomplete="off" placeholder="0"><span class="u">원</span></div>
+        <p class="err" id="feeFixedErr" role="alert"></p>
+      </div>
+    </div>
+  </section>
+
+  <section class="card result" aria-live="polite" aria-label="3.3% 계산 결과">
+    <div class="rlabel" id="wLabel">세후 실수령액</div>
+    <div class="rbig" id="rBig">—</div>
+    <p class="rsub" id="rSub">금액을 입력하면 자동으로 계산돼요.</p>
+    <div id="rExtra"></div>
+    <h3>계산 내역</h3>
+    <table class="basis"><tbody id="rTable"></tbody></table>
+  </section>
+
+  <!-- 2. 종소세 시뮬레이터 -->
+  <section class="card" aria-label="종합소득세 환급 시뮬레이터 입력">
+    <h2><span class="num">2</span>5월 종합소득세 환급·추가납부 시뮬레이터</h2>
+    <div class="field">
+      <label for="annual">연간 누적 수입 <span class="opt">(세전, 3.3% 떼기 전)</span></label>
+      <div class="unit-wrap"><input type="text" id="annual" class="money" inputmode="numeric" autocomplete="off" placeholder="예: 30,000,000"><span class="u">원</span></div>
+      <div class="btnrow">
+        <button type="button" class="btn small" id="useMemoYear">메모의 올해 합계 가져오기</button>
+        <button type="button" class="btn small" id="useMemoMonth">메모의 선택 월 합계 가져오기</button>
+      </div>
+      <p class="err" id="annualErr" role="alert"></p>
+    </div>
+    <div class="field">
+      <label for="biz">업종 (단순경비율 참고치)</label>
+      <select id="biz">
+        <option value="940918" selected>배달·퀵서비스 (940918) 79.4%</option>
+        <option value="940907">음료품배달원 (940907) 80.0%</option>
+        <option value="940913">대리운전 (940913) 73.7%</option>
+        <option value="940903">학원강사·강사·과외 (940903) 61.7%</option>
+        <option value="940925">방과후강사 (940925) 69.3%</option>
+        <option value="940100">작가 (940100) 58.7%</option>
+        <option value="940200">디자이너·일러스트 (940200) 68.0%</option>
+        <option value="749910">시각디자인업 (749910) 78.8%</option>
+        <option value="940306">유튜버·1인미디어 (940306) 64.1%</option>
+        <option value="940909">프로그래머 (940909) 64.1%</option>
+        <option value="940926">소프트웨어프리랜서 (940926) 64.4%</option>
+        <option value="940906">보험설계사 (940906) 77.6%</option>
+        <option value="custom">직접 입력 (%)</option>
+      </select>
+      <p class="help" id="bizHelp"></p>
+    </div>
+    <div class="row2 sub-field" id="customWrap">
+      <div class="field">
+        <label for="customBase">직접 입력 단순경비율 <span class="opt">(4천만원 이하분)</span></label>
+        <div class="unit-wrap"><input type="text" id="customBase" inputmode="decimal" autocomplete="off" placeholder="예: 70"><span class="u">%</span></div>
+        <p class="err" id="customBaseErr" role="alert"></p>
+      </div>
+      <div class="field">
+        <label for="customExcess">4천만원 초과분 경비율 <span class="opt">(선택, 비우면 위와 같음)</span></label>
+        <div class="unit-wrap"><input type="text" id="customExcess" inputmode="decimal" autocomplete="off" placeholder="예: 60"><span class="u">%</span></div>
+        <p class="err" id="customExcessErr" role="alert"></p>
+      </div>
+    </div>
+    <div class="row2">
+      <div class="field">
+        <label for="deps">추가 부양가족 수 <span class="opt">(본인 제외, 1명당 150만원)</span></label>
+        <div class="unit-wrap"><input type="text" id="deps" inputmode="numeric" autocomplete="off" value="0"><span class="u">명</span></div>
+        <p class="err" id="depsErr" role="alert"></p>
+      </div>
+      <div class="field">
+        <label for="prepaid">실제 기납부세액 <span class="opt">(선택, 소득세+지방소득세)</span></label>
+        <div class="unit-wrap"><input type="text" id="prepaid" class="money" inputmode="numeric" autocomplete="off" placeholder="비우면 수입 × 3.3%"><span class="u">원</span></div>
+        <p class="help">원천징수영수증의 금액을 넣으면 더 정확해요.</p>
+        <p class="err" id="prepaidErr" role="alert"></p>
+      </div>
+    </div>
+  </section>
+
+  <section class="card result" aria-live="polite" aria-label="종합소득세 시뮬레이션 결과">
+    <div class="rlabel" id="sLabel">예상 환급·추가납부</div>
+    <div class="rbig" id="sBig">—</div>
+    <p class="rsub" id="sSub">연간 수입을 입력하면 자동으로 계산돼요.</p>
+    <div id="sExtra"></div>
+    <h3>계산 근거</h3>
+    <table class="basis"><tbody id="sTable"></tbody></table>
+  </section>
+
+  <!-- 3. 메모 -->
+  <section class="card" aria-label="이번 달 건별 수입 메모">
+    <h2><span class="num">3</span>이번 달 건별 수입 누적 메모</h2>
+    <div class="field month-nav">
+      <button type="button" class="btn" id="prevMonth" aria-label="이전 달">‹</button>
+      <input type="month" id="memoMonth" aria-label="메모 월 선택">
+      <button type="button" class="btn" id="nextMonth" aria-label="다음 달">›</button>
+    </div>
+    <div class="row2" style="margin-top:12px">
+      <div class="field">
+        <label for="mDate">날짜</label>
+        <input type="date" id="mDate">
+        <p class="err" id="mDateErr" role="alert"></p>
+      </div>
+      <div class="field">
+        <label for="mAmount">금액 <span class="opt">(세전)</span></label>
+        <div class="unit-wrap"><input type="text" id="mAmount" class="money" inputmode="numeric" autocomplete="off" placeholder="예: 50,000"><span class="u">원</span></div>
+        <p class="err" id="mAmountErr" role="alert"></p>
+      </div>
+    </div>
+    <div class="field">
+      <label for="mClient">거래처·플랫폼 <span class="opt">(선택)</span></label>
+      <input type="text" id="mClient" autocomplete="off" maxlength="40" placeholder="예: 배달 플랫폼, ○○학원">
+    </div>
+    <div class="field">
+      <label for="mNote">메모 <span class="opt">(선택)</span></label>
+      <input type="text" id="mNote" autocomplete="off" maxlength="80" placeholder="예: 주말 야간 배달">
+    </div>
+    <div class="btnrow">
+      <button type="button" class="btn primary" id="mSave">추가하기</button>
+      <button type="button" class="btn" id="mCancel" style="display:none">수정 취소</button>
+    </div>
+
+    <ul class="memo-list" id="memoList" aria-label="메모 목록"></ul>
+    <div class="memo-total">
+      <div class="tile"><div class="t" id="mtLabel">이 달 합계 (세전)</div><div class="v" id="mtGross">0원</div></div>
+      <div class="tile"><div class="t">3.3% 뗀 뒤 금액</div><div class="v" id="mtNet">0원</div></div>
+    </div>
+    <p class="help" id="mtYear" style="color:var(--mute);font-size:13px;margin:8px 0 0"></p>
+    <div class="btnrow">
+      <button type="button" class="btn small" id="sendMonth">선택 월 합계 → 시뮬레이터</button>
+      <button type="button" class="btn small" id="sendYear">올해 합계 → 시뮬레이터</button>
+      <button type="button" class="btn small danger" id="clearMonth">이 달 메모 비우기</button>
+    </div>
+    <p class="help" id="memoMsg" role="status" style="color:var(--ok);font-weight:600"></p>
+    <p class="help" style="color:var(--mute);font-size:13px">메모는 이 브라우저(기기)에만 저장돼요(localStorage). 브라우저 데이터를 지우거나 다른 기기·브라우저를 쓰면 보이지 않아요.</p>
+  </section>
+
+  <section class="card" aria-label="안내">
+    <h2>계산 방식과 포함하지 않은 항목</h2>
+    <ul class="plain">
+      <li><strong>3.3% 원천징수</strong>: 사업소득 소득세 3%(소득세법 제129조) + 개인지방소득세(소득세의 10%, 지방세법 제103조의13). 소득세는 10원 미만 절사하고, 그 소득세의 10%인 지방소득세도 다시 10원 미만 절사해요.</li>
+      <li><strong>역산</strong>: 받은(받을) 세후 금액이 나오는 세전 금액을 찾아요. 10원 미만 절사 때문에 같은 세후 금액이 나오는 세전 금액이 여러 개면 단순 역산값(세후 ÷ (1 − 3.3% − 수수료율))에 가장 가까운 금액을, 정확히 맞는 세전 금액이 없으면 가장 가까운 금액을 보여줘요.</li>
+      <li><strong>종합소득세</strong>: 소득금액 = 수입 − 필요경비(단순경비율). 인적용역(940***)은 수입 4천만원 이하분에 기본율, 초과분에 초과율을 적용해요. 과세표준 = 소득금액 − 기본공제(본인 150만원 + 추가 부양가족 × 150만원). 산출세액 = 과세표준 × 세율 − 누진공제(2023년 이후 세율). 지방소득세는 소득세의 10%.</li>
+      <li><strong>포함하지 않은 항목</strong>: 다른 소득(근로·연금·기타소득 등), 추가 소득공제(국민연금·노란우산공제 등), 표준세액공제(사업소득자 7만원)·자녀세액공제 등 세액공제·감면, 가산세, 기준경비율·장부 신고는 반영하지 않았어요.</li>
+    </ul>
+  </section>
+
+  <aside class="caution" aria-label="주의사항">
+    <h2>⚠️ 주의사항</h2>
+    <ul>
+      <li>이 계산 결과는 <strong>추정치</strong>이며 <strong>세무 상담·자문이 아니에요</strong>. 정확한 금액은 국세청 <strong>홈택스</strong> 또는 <strong>세무사</strong>에게 확인하세요.</li>
+      <li>업종별 <strong>단순경비율은 참고치</strong>예요. 2025년 귀속 경비율 고시(국세청 고시 제2026-14호, 2026-03-30)를 기준으로 했고, 실제 적용 비율은 <strong>업종코드</strong>와 귀속연도에 따라 달라요. 2026년 귀속 경비율은 2027년 봄에 고시될 예정이에요.</li>
+      <li>단순경비율은 아무나 쓸 수 없어요. 인적용역은 계속사업자면 <strong>직전연도 수입 3,600만원 미만</strong>이면서 해당연도 수입이 복식부기의무 기준(7,500만원) 미만이어야 하고, 전문직·현금영수증 미가맹 등은 제외돼요. 대상이 아니면 기준경비율이나 장부로 계산해야 해요.</li>
+      <li>단순화한 모델이라 <strong>다른 소득, 추가 공제, 세액공제</strong> 등은 반영하지 않았어요. 부양가족 공제는 소득 요건(연 소득금액 100만원 이하 등)을 충족해야 해요.</li>
+      <li>2026-12-02 국회를 통과한 소득세법 개정으로 <strong>2027-01-01 이후 지급</strong>하는 인적용역 사업소득의 원천징수세율이 3.3%에서 2.2%(소득세 2% + 지방소득세 0.2%)로 낮아져요(일부 소득 제외). 원천징수세율이 바뀌어도 5월 종합소득세 확정신고로 정산하는 구조는 같아요. <span class="tag">확인필요</span></li>
+    </ul>
+  </aside>
+</main>
+<footer>© 생활계산소 · <a href="index.html">홈으로</a></footer>
+<script>
+var $=function(id){return document.getElementById(id)};
+var touched={};
+function comma(n){var s=String(Math.round(n)),neg=s.charAt(0)==='-';if(neg)s=s.slice(1);s=s.replace(/\B(?=(\d{3})+(?!\d))/g,',');return(neg?'-':'')+s}
+function won(n){return comma(n)+'원'}
+function pct(n,d){return n.toFixed(d==null?2:d)+'%'}
+function setErr(id,msg){var el=$(id),err=$(id+'Err');if(err)err.textContent=msg||'';if(el){if(msg){el.classList.add('invalid');el.setAttribute('aria-invalid','true')}else{el.classList.remove('invalid');el.removeAttribute('aria-invalid')}}}
+/* 숫자 입력 읽기: 성공 시 number, 실패 시 null (오류 문구는 입력창 아래에 표시) */
+function readNum(id,o){
+  o=o||{};
+  var el=$(id),raw=el.value.replace(/[,\s]/g,''),show=!!touched[id]||raw!=='';
+  function fail(m){setErr(id,show?m:'');return null}
+  if(raw===''){if(o.optional){setErr(id,'');return 0}return fail('값을 입력해 주세요')}
+  if(/^-/.test(raw))return fail('음수는 입력할 수 없어요. 0 이상의 숫자만 입력해 주세요');
+  if(o.int){if(/^\d*\.\d*$/.test(raw)&&/\d/.test(raw))return fail('소수점 없이 정수로 입력해 주세요');if(!/^\d+$/.test(raw))return fail('숫자만 입력해 주세요')}
+  else if(!/^(\d+\.?\d*|\.\d+)$/.test(raw))return fail('숫자만 입력해 주세요');
+  var n=parseFloat(raw);
+  if(!isFinite(n))return fail('숫자만 입력해 주세요');
+  if(o.gt!=null&&!(n>o.gt))return fail((o.gtMsg||(o.gt+'보다 큰 값을 입력해 주세요')));
+  if(o.min!=null&&n<o.min)return fail(o.min+' 이상의 값을 입력해 주세요');
+  if(o.max!=null&&n>o.max)return fail((o.maxMsg||(comma(o.max)+' 이하의 값을 입력해 주세요')));
+  setErr(id,'');return n;
+}
+function readDate(id){
+  var el=$(id),v=el.value,show=!!touched[id]||v!=='';
+  if(!v){setErr(id,show?'날짜를 선택해 주세요':'');return null}
+  var m=/^(\d{4})-(\d{2})-(\d{2})$/.exec(v);
+  if(!m){setErr(id,'날짜 형식이 올바르지 않아요 (예: 2026-01-31)');return null}
+  var y=+m[1],mo=+m[2]-1,d=+m[3],dt=new Date(Date.UTC(y,mo,d));
+  if(y<1950||y>2100||dt.getUTCMonth()!==mo||dt.getUTCDate()!==d){setErr(id,'올바른 날짜를 입력해 주세요');return null}
+  setErr(id,'');return dt;
+}
+function formatMoneyInput(el){
+  var v=el.value,pos=el.selectionStart,raw=v.replace(/,/g,'');
+  if(!/^\d+$/.test(raw))return;
+  var before=v.slice(0,pos==null?v.length:pos).replace(/,/g,'').length;
+  var f=raw.replace(/^0+(?=\d)/,'').replace(/\B(?=(\d{3})+(?!\d))/g,',');
+  if(f!==v){el.value=f;var p=0,c=0;while(p<f.length&&c<before){if(f.charAt(p)!==',')c++;p++}try{el.setSelectionRange(p,p)}catch(e){}}
+}
+function renderTable(rows){
+  var h='';
+  for(var i=0;i<rows.length;i++){var r=rows[i];h+='<tr'+(r[2]?' class="hl"':'')+'><th scope="row">'+r[0]+'</th><td>'+r[1]+'</td></tr>'}
+  $('rTable').innerHTML=h;
+}
+function setBig(html){$('rBig').innerHTML=html}
+function setSub(html){$('rSub').innerHTML=html}
+function setExtra(html){$('rExtra').innerHTML=html||''}
+function syncSeg(name){
+  var els=document.getElementsByName(name);
+  for(var i=0;i<els.length;i++){els[i].parentNode.classList.toggle('on',els[i].checked)}
+}
+function startApp(calc,moneyOnly){
+  function handler(e){
+    var t=e.target;if(!t||!t.id)return;
+    if(e.type==='input'||e.type==='keyup'||e.type==='paste')touched[t.id]=true;
+    if(t.classList&&t.classList.contains('money')&&e.type!=='keyup')formatMoneyInput(t);
+    calc();
+  }
+  ['input','change','keyup'].forEach(function(ev){document.addEventListener(ev,handler)});
+  document.addEventListener('blur',function(e){if(e.target&&e.target.id){touched[e.target.id]=true;calc()}},true);
+  calc();
+}
+
+/* ===================== 공통 세무 계산 (테스트용으로 window.FT에 공개) ===================== */
+function floor10(x){return Math.floor(Math.round(x*1e6)/1e6/10)*10}
+function round1(x){return Math.round(Math.round(x*1e6)/1e6)}
+/* 3.3% 원천징수: 소득세 = 지급액×3% (10원 미만 절사), 지방소득세 = 소득세×10% (10원 미만 절사) */
+function withholding(gross){
+  var inc=floor10(gross*0.03);
+  var loc=floor10(inc*0.1);
+  return {income:inc,local:loc,total:inc+loc};
+}
+/* 플랫폼 수수료 = 세전 × 수수료율 (원 단위 반올림) + 고정 수수료 */
+function platformFee(gross,pct,fixed){pct=pct||0;return Math.round(Math.round(gross*Math.round(pct*100)*1e3)/1e3/10000)+(fixed||0)}
+function forwardCalc(gross,pct,fixed){
+  var w=withholding(gross),fee=platformFee(gross,pct,fixed);
+  return {gross:gross,fee:fee,income:w.income,local:w.local,tax:w.total,net:gross-fee-w.income-w.local};
+}
+/* 역산: 세후 net이 나오는 세전 gross 찾기 */
+function reverseCalc(net,pct,fixed){
+  pct=pct||0;fixed=fixed||0;
+  var k=1-0.033-pct/100;
+  var est=(net+fixed)/(k>0.0001?k:0.0001);
+  var span=2000,best=null;
+  for(var iter=0;iter<6;iter++){
+    var lo=Math.max(0,Math.floor(est)-span),hi=Math.ceil(est)+span;
+    best=null;
+    for(var G=lo;G<=hi;G++){
+      var r=forwardCalc(G,pct,fixed);
+      var d=Math.abs(r.net-net),e=Math.abs(G-est);
+      if(!best||d<best.d||(d===best.d&&(e<best.e||(e===best.e&&G>best.r.gross))))best={d:d,e:e,r:r};
+    }
+    if(best.r.gross>lo+5&&best.r.gross<hi-5)break;
+    span*=4;
+  }
+  var out=best.r;out.exact=(out.net===net);out.estimate=est;
+  return out;
+}
+/* 2023년 이후 종합소득세 기본세율 (과세표준 상한, 세율, 누진공제) */
+var TAX_BRACKETS=[
+  [14000000,0.06,0],
+  [50000000,0.15,1260000],
+  [88000000,0.24,5760000],
+  [150000000,0.35,15440000],
+  [300000000,0.38,19940000],
+  [500000000,0.40,25940000],
+  [1000000000,0.42,35940000],
+  [Infinity,0.45,65940000]
+];
+function incomeTax(base){
+  if(base<=0)return {tax:0,rate:0.06,prog:0};
+  for(var i=0;i<TAX_BRACKETS.length;i++){
+    var b=TAX_BRACKETS[i];
+    if(base<=b[0])return {tax:Math.max(0,floor10(base*b[1]-b[2])),rate:b[1],prog:b[2]};
+  }
+}
+/* 2025년 귀속 단순경비율 (국세청 고시 제2026-14호, 2026-03-30). split=true면 4천만원 초과분에 초과율 */
+var BIZ={
+  '940918':{name:'배달·퀵서비스',code:'940918',base:79.4,excess:71.2,split:true,group:'personal'},
+  '940907':{name:'음료품배달원',code:'940907',base:80.0,excess:72.0,split:true,group:'personal'},
+  '940913':{name:'대리운전',code:'940913',base:73.7,excess:63.2,split:true,group:'personal'},
+  '940903':{name:'학원강사·강사·과외',code:'940903',base:61.7,excess:46.4,split:true,group:'personal'},
+  '940925':{name:'방과후강사',code:'940925',base:69.3,excess:57.0,split:true,group:'personal'},
+  '940100':{name:'작가',code:'940100',base:58.7,excess:42.2,split:true,group:'personal'},
+  '940200':{name:'디자이너·일러스트',code:'940200',base:68.0,excess:55.2,split:true,group:'personal'},
+  '749910':{name:'시각디자인업',code:'749910',base:78.8,excess:78.8,split:false,group:'pro'},
+  '940306':{name:'유튜버·1인미디어',code:'940306',base:64.1,excess:49.7,split:true,group:'personal'},
+  '940909':{name:'프로그래머',code:'940909',base:64.1,excess:49.7,split:true,group:'personal'},
+  '940926':{name:'소프트웨어프리랜서',code:'940926',base:64.4,excess:50.2,split:true,group:'personal'},
+  '940906':{name:'보험설계사',code:'940906',base:77.6,excess:68.6,split:true,group:'personal'}
+};
+var SPLIT_LINE=40000000, BASIC_DED=1500000;
+/* 비율(%)은 소수 첫째 자리까지 → 0.1% 단위 정수로 바꿔 부동소수점 오차 없이 원 단위 절사 */
+function pctOf(amount,rate){var r=Math.round(rate*10);return Math.floor(Math.round(amount*r*1e3)/1e3/1000)}
+function expenseByRate(rev,biz){
+  if(biz.split&&rev>SPLIT_LINE){
+    var e1=pctOf(SPLIT_LINE,biz.base), e2=pctOf(rev-SPLIT_LINE,biz.excess);
+    return {expense:e1+e2,part1:e1,part2:e2,split:true};
+  }
+  var e=pctOf(rev,biz.base);
+  return {expense:e,part1:e,part2:0,split:false};
+}
+/* 종합소득세 시뮬레이터: o = {revenue, biz, deps, prepaid(null이면 3.3% 자동)} */
+function simulate(o){
+  var rev=o.revenue, ex=expenseByRate(rev,o.biz);
+  var income=Math.max(0,rev-ex.expense);
+  var ded=BASIC_DED*(1+(o.deps||0));
+  var base=Math.max(0,income-ded);
+  var t=incomeTax(base);
+  var localTax=floor10(t.tax*0.1);
+  var determined=t.tax+localTax;
+  var w=withholding(rev);
+  var prepaidAuto=w.total;
+  var prepaid=(o.prepaid==null)?prepaidAuto:o.prepaid;
+  var diff=prepaid-determined; /* >0 환급, <0 추가납부 */
+  return {revenue:rev,expense:ex.expense,expenseSplit:ex.split,expensePart1:ex.part1,expensePart2:ex.part2,
+    income:income,deduction:ded,base:base,rate:t.rate,prog:t.prog,tax:t.tax,localTax:localTax,determined:determined,
+    prepaidAuto:prepaidAuto,prepaidIncome:w.income,prepaidLocal:w.local,prepaid:prepaid,prepaidManual:o.prepaid!=null,
+    refund:diff>0?diff:0,additional:diff<0?-diff:0,diff:diff};
+}
+window.FT={floor10:floor10,withholding:withholding,forwardCalc:forwardCalc,reverseCalc:reverseCalc,incomeTax:incomeTax,simulate:simulate,BIZ:BIZ,expenseByRate:expenseByRate};
+
+/* ===================== 1. 3.3% 원천징수 ===================== */
+function dirMode(){return $('dirRev').checked?'rev':'fwd'}
+function calcW(){
+  syncSeg('dir');
+  var rev=dirMode()==='rev';
+  $('wAmtLabel').innerHTML=rev?'세후 금액 <span class="opt">(3.3%·수수료 떼고 받은 실수령액)</span>':'세전 금액 <span class="opt">(3.3% 떼기 전 지급액·청구액)</span>';
+  $('wLabel').textContent=rev?'필요한 세전 청구금액':'세후 실수령액';
+  var amt=readNum('wAmt',{gt:0,gtMsg:'0보다 큰 금액을 입력해 주세요',max:1e12,maxMsg:'금액이 너무 커요'});
+  var pct=readNum('feePct',{optional:true,max:90,maxMsg:'수수료율은 90% 이하로 입력해 주세요'});
+  var fixed=readNum('feeFixed',{optional:true,max:1e12,maxMsg:'금액이 너무 커요'});
+  if(amt===null||pct===null||fixed===null){setBig('—');setSub('금액을 입력하면 자동으로 계산돼요.');setExtra('');renderTable([['3.3%','사업소득세 3% + 지방소득세 0.3%'],['절사','소득세 10원 미만 절사 → 지방소득세(소득세의 10%) 10원 미만 절사']]);return}
+  var r=rev?reverseCalc(amt,pct,fixed):forwardCalc(amt,pct,fixed);
+  var ex='';
+  if(r.net<0)ex+='<div class="notice bad">수수료와 세금이 세전 금액보다 커서 실수령액이 0원보다 작아요. 수수료를 확인해 주세요.</div>';
+  if(rev&&!r.exact)ex+='<div class="notice info">10원 미만 절사 때문에 세후 <strong>'+won(amt)+'</strong>이 정확히 나오는 세전 금액이 없어요. 가장 가까운 세전 <strong>'+won(r.gross)+'</strong>(세후 '+won(r.net)+')을 보여드려요.</div>';
+  setBig(comma(rev?r.gross:r.net)+'<span class="unit">원</span>');
+  setSub(rev?('세후 '+won(amt)+'을 받으려면 세전 <strong>'+won(r.gross)+'</strong>으로 청구하세요'):('세전 '+won(r.gross)+'에서 세금·수수료를 빼면 <strong>'+won(r.net)+'</strong>'));
+  setExtra(ex);
+  renderTable([
+    ['세전 금액',won(r.gross),rev],
+    ['플랫폼 수수료'+(pct>0||fixed>0?' ('+(pct>0?pct+'%':'')+(pct>0&&fixed>0?' + ':'')+(fixed>0?won(fixed):'')+')':''),'− '+won(r.fee)],
+    ['사업소득세 (3%)','− '+won(r.income)],
+    ['지방소득세 (소득세의 10%)','− '+won(r.local)],
+    ['원천징수 합계 (3.3%)','− '+won(r.tax)],
+    ['세후 실수령액',won(r.net),!rev]
+  ]);
+}
+
+/* ===================== 2. 종소세 시뮬레이터 ===================== */
+function currentBiz(){
+  var v=$('biz').value;
+  if(v!=='custom')return BIZ[v];
+  var b=readNum('customBase',{max:100,maxMsg:'100% 이하로 입력해 주세요'});
+  var e=readNum('customExcess',{optional:true,max:100,maxMsg:'100% 이하로 입력해 주세요'});
+  if(b===null||e===null)return null;
+  var hasEx=$('customExcess').value.trim()!=='';
+  return {name:'직접 입력',code:'직접 입력',base:b,excess:hasEx?e:b,split:hasEx,group:'custom'};
+}
+function bizHelpText(biz){
+  if(!biz)return '';
+  if(biz.group==='custom')return '직접 입력한 비율이에요. 초과분을 비우면 전체 수입에 같은 비율을 적용해요.';
+  var s='업종코드 '+biz.code+' · 2025년 귀속 단순경비율 '+biz.base+'%';
+  if(biz.split)s+=' (4천만원 이하분), 초과분 '+biz.excess+'%';
+  else s+=' (4천만원 초과분 초과율 없음)';
+  if(biz.group==='personal')s+=' · 단순경비율 대상: 직전연도 수입 3,600만원 미만 + 해당연도 7,500만원 미만(계속사업자)';
+  if(biz.group==='pro')s+=' · 전문·과학 및 기술 서비스업: 직전연도 수입 2,400만원 미만 기준';
+  return s;
+}
+function setSBig(html){$('sBig').innerHTML=html}
+function renderS(rows){var h='';for(var i=0;i<rows.length;i++){var r=rows[i];h+='<tr'+(r[2]?' class="hl"':'')+'><th scope="row">'+r[0]+'</th><td>'+r[1]+'</td></tr>'} $('sTable').innerHTML=h}
+function calcS(){
+  var isCustom=$('biz').value==='custom';
+  $('customWrap').classList.toggle('show',isCustom);
+  var biz=currentBiz();
+  $('bizHelp').textContent=bizHelpText(biz);
+  var rev=readNum('annual',{gt:0,gtMsg:'0보다 큰 금액을 입력해 주세요',max:1e12,maxMsg:'금액이 너무 커요'});
+  var deps=readNum('deps',{optional:true,int:true,max:20,maxMsg:'부양가족 수는 20명 이하로 입력해 주세요'});
+  var ppRaw=$('prepaid').value.trim();
+  var pp=readNum('prepaid',{optional:true,max:1e12,maxMsg:'금액이 너무 커요'});
+  if(rev===null||deps===null||pp===null||!biz){
+    setSBig('—');$('sBig').className='rbig';$('sLabel').textContent='예상 환급·추가납부';
+    $('sSub').textContent='연간 수입을 입력하면 자동으로 계산돼요.';$('sExtra').innerHTML='';
+    renderS([['소득금액','수입 − 필요경비(수입 × 단순경비율)'],['과세표준','소득금액 − 기본공제 150만원 × (본인 + 추가 부양가족)'],['산출세액','과세표준 × 세율 − 누진공제'],['환급/추가납부','기납부세액(수입 × 3.3%) − 결정세액(소득세 + 지방소득세)']]);
+    return;
+  }
+  var s=simulate({revenue:rev,biz:biz,deps:deps,prepaid:ppRaw===''?null:pp});
+  var big=$('sBig');
+  if(s.diff>0){$('sLabel').textContent='예상 환급액 (소득세 + 지방소득세)';setSBig(comma(s.refund)+'<span class="unit">원</span>');big.className='rbig refund'}
+  else if(s.diff<0){$('sLabel').textContent='예상 추가납부액 (소득세 + 지방소득세)';setSBig(comma(s.additional)+'<span class="unit">원</span>');big.className='rbig pay'}
+  else{$('sLabel').textContent='예상 환급·추가납부';setSBig('0<span class="unit">원</span>');big.className='rbig'}
+  $('sSub').innerHTML='기납부세액 <strong>'+won(s.prepaid)+'</strong> − 결정세액 <strong>'+won(s.determined)+'</strong>';
+  var ex='';
+  if(s.diff>0)ex+='<div class="notice good">이미 낸 세금(3.3%)이 실제 세금보다 <strong>'+won(s.refund)+'</strong> 많아서 돌려받을 것으로 예상돼요.</div>';
+  else if(s.diff<0)ex+='<div class="notice bad">실제 세금이 이미 낸 세금(3.3%)보다 <strong>'+won(s.additional)+'</strong> 많아서 5월에 더 낼 것으로 예상돼요.</div>';
+  if(biz.group==='personal'&&rev>=75000000)ex+='<div class="notice info">해당연도 수입이 7,500만원 이상이면 단순경비율을 쓸 수 없어요(기준경비율·장부). 이 결과는 참고만 하세요.</div>';
+  else if(biz.group==='personal'&&rev>=36000000)ex+='<div class="notice info">직전연도 수입이 3,600만원 이상이면 단순경비율 대상이 아니에요. 직전연도 수입을 확인해 주세요.</div>';
+  if(biz.group==='pro'&&rev>=24000000)ex+='<div class="notice info">시각디자인업 등 전문·과학 및 기술 서비스업은 직전연도 수입 2,400만원 미만이어야 단순경비율 대상이에요.</div>';
+  $('sExtra').innerHTML=ex;
+  var expTxt=won(s.expense);
+  if(s.expenseSplit)expTxt='4천만 × '+biz.base+'% + '+won(rev-SPLIT_LINE)+' × '+biz.excess+'% = '+won(s.expense);
+  else expTxt=won(rev)+' × '+biz.base+'% = '+won(s.expense);
+  renderS([
+    ['연간 누적 수입 (세전)',won(rev)],
+    ['업종',biz.name+(biz.code!=='직접 입력'?' ('+biz.code+')':'')],
+    ['단순경비율',biz.base+'%'+(biz.split?' (4천만원 초과분 '+biz.excess+'%)':'')],
+    ['필요경비 (단순경비율)',expTxt],
+    ['소득금액 (수입 − 경비)',won(s.income),true],
+    ['기본공제 (본인 1명'+(deps>0?' + 부양가족 '+deps+'명':'')+')','− '+won(s.deduction)],
+    ['과세표준',won(s.base),true],
+    ['적용 세율 / 누진공제',(s.rate*100)+'% / '+won(s.prog)],
+    ['종합소득세 산출세액',won(s.tax)],
+    ['지방소득세 (소득세의 10%)',won(s.localTax)],
+    ['결정세액 합계',won(s.determined),true],
+    ['기납부세액'+(s.prepaidManual?' (직접 입력)':' (수입 × 3.3%)'),won(s.prepaid),true],
+  ].concat(s.prepaidManual?[]:[
+    ['└ 기납부 소득세 (3%)',won(s.prepaidIncome)],
+    ['└ 기납부 지방소득세 (0.3%)',won(s.prepaidLocal)],
+  ]).concat([
+    [s.diff>=0?'예상 환급액':'예상 추가납부액',won(Math.abs(s.diff)),true],
+    ['기준','2025년 귀속 경비율 고시 · 추정치']
+  ]));
+}
+
+/* ===================== 3. 메모 ===================== */
+var MEMO_KEY='lifecalc_freelancer_memo_v1';
+var memo=[];
+var editingId=null;
+function loadMemo(){
+  try{var raw=localStorage.getItem(MEMO_KEY);var a=raw?JSON.parse(raw):[];memo=Array.isArray(a)?a.filter(function(x){return x&&typeof x.date==='string'&&typeof x.amount==='number'}):[]}catch(e){memo=[]}
+}
+function saveMemo(){try{localStorage.setItem(MEMO_KEY,JSON.stringify(memo));return true}catch(e){$('memoMsg').textContent='저장 공간을 쓸 수 없어 메모가 저장되지 않았어요.';return false}}
+function pad(n){return (n<10?'0':'')+n}
+function todayStr(){var d=new Date();return d.getFullYear()+'-'+pad(d.getMonth()+1)+'-'+pad(d.getDate())}
+function esc(s){return String(s==null?'':s).replace(/[&<>"']/g,function(c){return {'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]})}
+function selMonth(){return $('memoMonth').value||todayStr().slice(0,7)}
+function monthEntries(){var m=selMonth();return memo.filter(function(x){return x.date.slice(0,7)===m}).sort(function(a,b){return a.date<b.date?-1:a.date>b.date?1:(a.id<b.id?-1:1)})}
+function sumOf(list){var g=0,n=0;for(var i=0;i<list.length;i++){g+=list[i].amount;n+=forwardCalc(list[i].amount,0,0).net}return {gross:g,net:n,count:list.length}}
+function yearEntries(){var y=selMonth().slice(0,4);return memo.filter(function(x){return x.date.slice(0,4)===y})}
+function renderMemo(){
+  var list=monthEntries(),h='';
+  if(!list.length)h='<li class="memo-empty">이 달에는 저장된 수입이 없어요.</li>';
+  for(var i=0;i<list.length;i++){
+    var x=list[i],n=forwardCalc(x.amount,0,0).net;
+    h+='<li class="memo-item" data-id="'+esc(x.id)+'"><div class="m-main"><div class="m-top">'+esc(x.date)+'</div><div class="m-client">'+esc(x.client||'(거래처 없음)')+'</div>'+(x.note?'<div class="m-note">'+esc(x.note)+'</div>':'')+'</div>'
+      +'<div class="m-amt"><div class="a">'+won(x.amount)+'</div><div class="n">세후 '+won(n)+'</div><div class="m-btns"><button type="button" class="btn small" data-act="edit">수정</button><button type="button" class="btn small danger" data-act="del">삭제</button></div></div></li>';
+  }
+  $('memoList').innerHTML=h;
+  var s=sumOf(list),ys=sumOf(yearEntries());
+  var m=selMonth();
+  $('mtLabel').textContent=(+m.slice(5,7))+'월 합계 (세전, '+s.count+'건)';
+  $('mtGross').textContent=won(s.gross);
+  $('mtNet').textContent=won(s.net);
+  $('mtYear').textContent=m.slice(0,4)+'년 전체 합계: 세전 '+won(ys.gross)+' · 세후 '+won(ys.net)+' ('+ys.count+'건)';
+}
+function resetForm(){
+  editingId=null;$('mSave').textContent='추가하기';$('mCancel').style.display='none';
+  $('mAmount').value='';$('mClient').value='';$('mNote').value='';
+  setErr('mAmount','');setErr('mDate','');
+}
+function saveEntry(){
+  touched.mAmount=true;touched.mDate=true;
+  var d=readDate('mDate');
+  var a=readNum('mAmount',{int:true,gt:0,gtMsg:'0보다 큰 금액을 입력해 주세요',max:1e12,maxMsg:'금액이 너무 커요'});
+  if(d===null||a===null)return;
+  var ds=$('mDate').value;
+  var client=$('mClient').value.trim(),note=$('mNote').value.trim();
+  if(editingId){
+    for(var i=0;i<memo.length;i++)if(memo[i].id===editingId){memo[i].date=ds;memo[i].amount=a;memo[i].client=client;memo[i].note=note}
+  }else{
+    memo.push({id:Date.now().toString(36)+Math.random().toString(36).slice(2,7),date:ds,amount:a,client:client,note:note});
+  }
+  var wasEdit=!!editingId;
+  saveMemo();
+  $('memoMonth').value=ds.slice(0,7);
+  resetForm();
+  $('mDate').value=ds;
+  $('memoMsg').textContent=wasEdit?'수정했어요.':'추가했어요.';
+  renderMemo();
+}
+function onListClick(e){
+  var b=e.target;if(!b||!b.getAttribute)return;
+  var act=b.getAttribute('data-act');if(!act)return;
+  var li=b.closest('li'),id=li&&li.getAttribute('data-id');
+  var x=null;for(var i=0;i<memo.length;i++)if(memo[i].id===id)x=memo[i];
+  if(!x)return;
+  if(act==='del'){
+    if(!window.confirm('이 수입 메모를 삭제할까요?\n'+x.date+' · '+(x.client||'')+' · '+won(x.amount)))return;
+    memo=memo.filter(function(y){return y.id!==id});
+    if(editingId===id)resetForm();
+    saveMemo();$('memoMsg').textContent='삭제했어요.';renderMemo();
+  }else if(act==='edit'){
+    editingId=id;$('mDate').value=x.date;$('mAmount').value=comma(x.amount);$('mClient').value=x.client||'';$('mNote').value=x.note||'';
+    $('mSave').textContent='수정 저장';$('mCancel').style.display='';$('memoMsg').textContent='수정 중이에요. 내용을 바꾸고 [수정 저장]을 누르세요.';
+    try{$('mAmount').focus()}catch(err){}
+  }
+}
+function shiftMonth(delta){
+  var m=selMonth(),y=+m.slice(0,4),mo=+m.slice(5,7)-1+delta;
+  var d=new Date(y,mo,1);
+  $('memoMonth').value=d.getFullYear()+'-'+pad(d.getMonth()+1);
+  renderMemo();
+}
+function sendToSim(which){
+  var s=sumOf(which==='year'?yearEntries():monthEntries());
+  if(!s.count){$('memoMsg').textContent='가져올 메모가 없어요.';return}
+  $('annual').value=comma(s.gross);
+  touched.annual=true;
+  calcS();
+  $('memoMsg').textContent=(which==='year'?selMonth().slice(0,4)+'년':'선택 월')+' 합계 '+won(s.gross)+'을 시뮬레이터 연간 수입에 넣었어요.';
+  try{$('annual').scrollIntoView({behavior:'smooth',block:'center'})}catch(e){}
+}
+function clearMonth(){
+  var list=monthEntries();
+  if(!list.length){$('memoMsg').textContent='이 달에는 지울 메모가 없어요.';return}
+  var m=selMonth();
+  if(!window.confirm(m.slice(0,4)+'년 '+(+m.slice(5,7))+'월 메모 '+list.length+'건을 모두 삭제할까요? 되돌릴 수 없어요.'))return;
+  var ids={};for(var i=0;i<list.length;i++)ids[list[i].id]=1;
+  memo=memo.filter(function(x){return !ids[x.id]});
+  saveMemo();resetForm();$('memoMsg').textContent='이 달 메모를 비웠어요.';renderMemo();
+}
+
+function calcAll(){calcW();calcS()}
+document.addEventListener('DOMContentLoaded',function(){
+  loadMemo();
+  var t=todayStr();
+  $('memoMonth').value=t.slice(0,7);$('mDate').value=t;
+  startApp(calcAll);
+  $('memoList').addEventListener('click',onListClick);
+  $('mSave').addEventListener('click',saveEntry);
+  $('mCancel').addEventListener('click',function(){resetForm();$('memoMsg').textContent=''});
+  $('memoMonth').addEventListener('change',renderMemo);
+  $('prevMonth').addEventListener('click',function(){shiftMonth(-1)});
+  $('nextMonth').addEventListener('click',function(){shiftMonth(1)});
+  $('clearMonth').addEventListener('click',clearMonth);
+  $('sendMonth').addEventListener('click',function(){sendToSim('month')});
+  $('sendYear').addEventListener('click',function(){sendToSim('year')});
+  $('useMemoMonth').addEventListener('click',function(){sendToSim('month')});
+  $('useMemoYear').addEventListener('click',function(){sendToSim('year')});
+  renderMemo();
+});
+</script>
+</body>
+</html>
