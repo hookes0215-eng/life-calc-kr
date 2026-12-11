@@ -31,6 +31,7 @@ body{margin:0;background:var(--bg);color:var(--ink);font-family:-apple-system,"A
 .navbar{background:#fff;border-bottom:1px solid var(--line);position:sticky;top:0;z-index:10}
 .topnav{max-width:none;margin:0;overflow-x:auto;white-space:nowrap;-webkit-overflow-scrolling:touch;padding:0 14px;scrollbar-width:none}
 .topnav::-webkit-scrollbar{display:none}
+@media(max-width:900px){.navbar::after{content:"";position:absolute;top:0;right:0;bottom:0;width:22px;background:linear-gradient(90deg,rgba(255,255,255,0),#fff);pointer-events:none}}
 .topnav a{display:inline-block;padding:14px 13px 11px;color:var(--mute);text-decoration:none;font-size:15px;border-bottom:3px solid transparent}
 .topnav a:hover{color:var(--blue)}
 .topnav a.on{font-weight:800;color:var(--blue);background:var(--blue-l);border-bottom-color:var(--blue)}
