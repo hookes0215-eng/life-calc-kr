@@ -1,0 +1,357 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>상속·증여세 간편 계산기 | 생활계산소 (2026년 기준)</title>
+<meta name="description" content="증여세(관계별 증여재산공제, 10~50% 누진세율, 신고세액공제 3%)와 상속세(일괄공제 5억·배우자공제 5억 간편 적용)를 간단히 계산합니다. 2026년 세법 개정 여부도 안내합니다.">
+<link rel="canonical" href="https://hookes0215-eng.github.io/life-calc-kr/gift-inheritance-tax.html">
+<meta name="theme-color" content="#1f56d6">
+<meta name="robots" content="index,follow,max-image-preview:large">
+<link rel="icon" href="assets/favicon.svg" type="image/svg+xml">
+<meta name="author" content="생활계산소 편집팀">
+<meta property="og:type" content="article">
+<meta property="og:site_name" content="생활계산소">
+<meta property="og:locale" content="ko_KR">
+<meta property="og:title" content="상속·증여세 간편 계산기">
+<meta property="og:description" content="증여세(관계별 증여재산공제, 10~50% 누진세율, 신고세액공제 3%)와 상속세(일괄공제 5억·배우자공제 5억 간편 적용)를 간단히 계산합니다. 2026년 세법 개정 여부도 안내합니다.">
+<meta property="og:url" content="https://hookes0215-eng.github.io/life-calc-kr/gift-inheritance-tax.html">
+<meta property="og:image" content="https://hookes0215-eng.github.io/life-calc-kr/assets/og-image.png">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta name="twitter:image" content="https://hookes0215-eng.github.io/life-calc-kr/assets/og-image.png">
+<meta name="twitter:card" content="summary">
+<meta name="twitter:title" content="상속·증여세 간편 계산기">
+<meta name="twitter:description" content="증여세(관계별 증여재산공제, 10~50% 누진세율, 신고세액공제 3%)와 상속세(일괄공제 5억·배우자공제 5억 간편 적용)를 간단히 계산합니다. 2026년 세법 개정 여부도 안내합니다.">
+<style>
+:root{--blue:#1f56d6;--blue-d:#1744ab;--blue-l:#eef3ff;--ink:#1b2430;--mute:#5d6b7c;--line:#e3e8ef;--bg:#f4f6fa;--warn:#c0392b;--ok:#0f7b4b;--yellow:#fff8e1;--yellow-b:#f0d98a}
+*{box-sizing:border-box}
+html{-webkit-text-size-adjust:100%}
+body{margin:0;background:var(--bg);color:var(--ink);font-family:-apple-system,"Apple SD Gothic Neo","Malgun Gothic",sans-serif;line-height:1.6;font-size:16px;word-break:keep-all}
+.navbar{background:#fff;border-bottom:1px solid var(--line);position:sticky;top:0;z-index:10}
+.topnav{max-width:720px;margin:0 auto;overflow-x:auto;white-space:nowrap;-webkit-overflow-scrolling:touch;padding:0 6px}
+.topnav a{display:inline-block;padding:14px 13px 11px;color:var(--mute);text-decoration:none;font-size:15px;border-bottom:3px solid transparent}
+.topnav a:hover{color:var(--blue)}
+.topnav a.on{font-weight:800;color:var(--blue);background:var(--blue-l);border-bottom-color:var(--blue)}
+.wrap{max-width:720px;margin:0 auto;padding:18px 14px 40px}
+.eyebrow{margin:6px 0 0;color:var(--blue);font-weight:700;font-size:14px}
+h1{margin:2px 0 6px;font-size:26px;line-height:1.3}
+.lead{margin:0 0 16px;color:var(--mute);font-size:15px}
+.card{background:#fff;border:1px solid var(--line);border-radius:16px;padding:18px 16px;margin:0 0 14px;box-shadow:0 1px 3px rgba(20,40,80,.05)}
+.card h2{margin:0 0 12px;font-size:18px}
+.field{margin:0 0 16px}
+.field:last-child{margin-bottom:0}
+.field label,.field .lab{display:block;font-weight:700;font-size:15px;margin:0 0 6px}
+.field .opt{font-weight:400;color:var(--mute);font-size:13px}
+.field .help{margin:5px 0 0;color:var(--mute);font-size:13px}
+input[type=text],input[type=date],select{width:100%;font:inherit;font-size:20px;padding:13px 14px;border:1.5px solid #c9d2df;border-radius:12px;background:#fff;color:var(--ink);min-height:52px;-webkit-appearance:none;appearance:none}
+select{background-image:linear-gradient(45deg,transparent 50%,#667 50%),linear-gradient(135deg,#667 50%,transparent 50%);background-position:calc(100% - 22px) 22px,calc(100% - 16px) 22px;background-size:6px 6px;background-repeat:no-repeat;padding-right:38px}
+input:focus,select:focus{outline:3px solid rgba(31,86,214,.25);border-color:var(--blue)}
+input.invalid{border-color:var(--warn);background:#fff6f5}
+.err{color:var(--warn);font-size:14px;font-weight:600;margin:5px 0 0;min-height:0}
+.err:empty{display:none}
+.unit-wrap{position:relative}
+.unit-wrap input{padding-right:48px}
+.unit-wrap .u{position:absolute;right:14px;top:50%;transform:translateY(-50%);color:var(--mute);font-size:16px;pointer-events:none}
+.seg{display:flex;gap:6px;background:#eef1f6;padding:4px;border-radius:12px}
+.seg label{flex:1;margin:0;text-align:center;padding:11px 6px;border-radius:9px;cursor:pointer;font-weight:700;color:var(--mute);font-size:16px}
+.seg input{position:absolute;opacity:0;pointer-events:none}
+.seg label.on{background:#fff;color:var(--blue);box-shadow:0 1px 3px rgba(0,0,0,.12)}
+.check{display:flex;align-items:center;gap:12px;font-size:17px;font-weight:700;padding:12px 14px;border:1.5px solid #c9d2df;border-radius:12px;cursor:pointer}
+.check input{width:26px;height:26px;flex:none;accent-color:var(--blue)}
+.row2{display:grid;grid-template-columns:1fr 1fr;gap:12px}
+@media(max-width:480px){.row2{grid-template-columns:1fr}}
+.result{border:2px solid var(--blue);background:linear-gradient(180deg,#f7f9ff,#fff)}
+.rlabel{font-weight:700;color:var(--mute);font-size:15px}
+.rbig{font-size:clamp(34px,10vw,52px);font-weight:800;color:var(--blue);line-height:1.2;margin:4px 0 2px;word-break:break-all;font-variant-numeric:tabular-nums}
+.rbig .unit{font-size:.5em;margin-left:4px;color:var(--ink);font-weight:700}
+.rsub{color:var(--mute);font-size:15px;margin:0 0 10px}
+.rsub strong{color:var(--ink)}
+.notice{padding:11px 13px;border-radius:10px;font-size:15px;margin:10px 0;font-weight:600}
+.notice.bad{background:#fdecea;color:#8c1d12;border:1px solid #f5c2bc}
+.notice.good{background:#e9f7ef;color:#0b5c39;border:1px solid #b9e3cc}
+.notice.info{background:var(--blue-l);color:var(--blue-d);border:1px solid #cddafb}
+.tiles{display:grid;grid-template-columns:1fr 1fr;gap:10px;margin:12px 0}
+.tile{background:#fff;border:1px solid var(--line);border-radius:12px;padding:10px 12px}
+.tile .t{color:var(--mute);font-size:13px}
+.tile .v{font-size:clamp(20px,6vw,26px);font-weight:800;font-variant-numeric:tabular-nums;word-break:break-all}
+.result h3{margin:16px 0 6px;font-size:16px}
+table.basis{width:100%;border-collapse:collapse;font-size:15px}
+table.basis th,table.basis td{padding:9px 6px;border-bottom:1px solid var(--line);text-align:left;vertical-align:top}
+table.basis th{width:42%;color:var(--mute);font-weight:600}
+table.basis td{font-weight:600;text-align:right;word-break:break-all}
+table.basis tr.hl td,table.basis tr.hl th{color:var(--ink);background:var(--blue-l)}
+ul.plain{margin:0;padding-left:20px}
+ul.plain li{margin:6px 0;font-size:15px}
+.caution{background:var(--yellow);border:1px solid var(--yellow-b);border-radius:14px;padding:16px;margin:0 0 14px}
+.caution h2{margin:0 0 8px;font-size:17px}
+.caution ul{margin:0;padding-left:20px;font-size:14.5px}
+.caution li{margin:5px 0}
+.tag{display:inline-block;font-size:12px;font-weight:700;color:#8a5a00;background:#ffecb3;border-radius:6px;padding:1px 6px;vertical-align:middle}
+.btn{font:inherit;font-size:15px;font-weight:700;padding:9px 14px;border:1.5px solid var(--blue);color:var(--blue);background:#fff;border-radius:10px;cursor:pointer;margin-top:8px}
+footer{max-width:720px;margin:0 auto;padding:0 14px 40px;color:var(--mute);font-size:13px;text-align:center}
+footer a{color:var(--blue)}
+</style>
+<script type="application/ld+json">
+{
+  "@context": "https://schema.org",
+  "@graph": [
+    {
+      "@type": "WebApplication",
+      "name": "상속·증여세 간편 계산기",
+      "url": "https://hookes0215-eng.github.io/life-calc-kr/gift-inheritance-tax.html",
+      "applicationCategory": "FinanceApplication",
+      "operatingSystem": "Any",
+      "inLanguage": "ko-KR",
+      "offers": {
+        "@type": "Offer",
+        "price": "0",
+        "priceCurrency": "KRW"
+      },
+      "description": "증여세(관계별 증여재산공제, 10~50% 누진세율, 신고세액공제 3%)와 상속세(일괄공제 5억·배우자공제 5억 간편 적용)를 간단히 계산합니다. 2026년 세법 개정 여부도 안내합니다."
+    },
+    {
+      "@type": "BreadcrumbList",
+      "itemListElement": [
+        {
+          "@type": "ListItem",
+          "position": 1,
+          "name": "생활계산소",
+          "item": "https://hookes0215-eng.github.io/life-calc-kr/"
+        },
+        {
+          "@type": "ListItem",
+          "position": 2,
+          "name": "상속·증여세 간편 계산기",
+          "item": "https://hookes0215-eng.github.io/life-calc-kr/gift-inheritance-tax.html"
+        }
+      ]
+    }
+  ]
+}
+</script>
+</head>
+<body>
+<div class="navbar"><nav class="topnav" aria-label="계산기 메뉴"><a href="index.html">홈</a><a href="salary.html">실수령액</a><a href="unemployment.html">실업급여</a><a href="freelancer-tax.html">3.3%·종소세</a><a href="year-end-tax.html">연말정산</a><a href="severance.html">퇴직금</a><a href="weekly-holiday.html">주휴수당</a><a href="parental-leave.html">육아휴직</a><a href="social-insurance.html">4대보험</a><a href="loan.html">대출이자</a><a href="deposit-interest.html">예적금이자</a><a href="rent-convert.html">전월세전환</a><a href="car-tax.html">자동차세</a><a href="used-car-tax.html">중고차취득세</a><a href="margin.html">판매마진</a><a href="gift-inheritance-tax.html" class="on" aria-current="page">증여·상속세</a><a href="real-income.html">실질소득</a><a href="about.html">소개</a></nav></div>
+<main class="wrap">
+  <p class="eyebrow">생활계산소 · 2026년 기준</p>
+  <h1>상속·증여세 간편 계산기</h1>
+  <p class="lead">증여세 또는 상속세를 간단히 어림해 보세요. 숫자만 입력하세요(쉼표 자동).</p>
+
+  <section class="card" aria-label="입력">
+    <div class="field">
+      <span class="lab">계산 종류</span>
+      <div class="seg" role="radiogroup" aria-label="계산 종류">
+        <label class="on" for="modeGift"><input type="radio" name="mode" id="modeGift" value="gift" checked>증여세</label>
+        <label for="modeInh"><input type="radio" name="mode" id="modeInh" value="inh">상속세</label>
+      </div>
+    </div>
+
+    <div id="giftBox">
+      <div class="field">
+        <label for="gift">증여재산 가액 <span class="opt">(10년간 같은 증여자에게 받은 합계)</span></label>
+        <div class="unit-wrap"><input type="text" id="gift" class="money" inputmode="numeric" autocomplete="off" value="200,000,000" placeholder="예: 200,000,000"><span class="u">원</span></div>
+        <p class="err" id="giftErr" role="alert"></p>
+      </div>
+      <div class="field">
+        <label for="rel">증여자와 나(수증자)의 관계</label>
+        <select id="rel">
+          <option value="spouse">배우자 (공제 6억원)</option>
+          <option value="asc" selected>직계존속 — 부모·조부모에게 받음 (5천만원)</option>
+          <option value="desc">직계비속 — 자녀·손자녀에게 받음 (5천만원)</option>
+          <option value="rel">기타친족 — 6촌 이내 혈족·4촌 이내 인척 (1천만원)</option>
+          <option value="none">그 외 (공제 없음)</option>
+        </select>
+      </div>
+      <div class="field" id="boxMinor">
+        <label class="check" for="minor"><input type="checkbox" id="minor"> 수증자가 미성년자 (직계존속에게 받을 때 공제 2천만원)</label>
+      </div>
+      <div class="field" id="boxMarry">
+        <label class="check" for="marry"><input type="checkbox" id="marry"> 혼인·출산 증여재산공제 1억원 추가 적용</label>
+        <p class="help">직계존속에게 받고 혼인신고일 전후 2년, 또는 자녀 출생·입양일부터 2년 이내 증여일 때 1억원까지(기본공제와 별도, 수증자 평생 1억원 한도)</p>
+      </div>
+    </div>
+
+    <div id="inhBox" hidden>
+      <div class="field">
+        <label for="estate">상속재산 총액</label>
+        <div class="unit-wrap"><input type="text" id="estate" class="money" inputmode="numeric" autocomplete="off" value="2,000,000,000" placeholder="예: 2,000,000,000"><span class="u">원</span></div>
+        <p class="err" id="estateErr" role="alert"></p>
+      </div>
+      <div class="field">
+        <label for="debt">채무·공과금·장례비 <span class="opt">(선택)</span></label>
+        <div class="unit-wrap"><input type="text" id="debt" class="money" inputmode="numeric" autocomplete="off" placeholder="0"><span class="u">원</span></div>
+        <p class="err" id="debtErr" role="alert"></p>
+      </div>
+      <div class="field">
+        <label class="check" for="spouse"><input type="checkbox" id="spouse" checked> 배우자가 있어요 (배우자공제 최소 5억원 적용)</label>
+      </div>
+    </div>
+
+    <div class="field">
+      <label class="check" for="filing"><input type="checkbox" id="filing" checked> 기한 내 신고 (신고세액공제 3%)</label>
+    </div>
+  </section>
+
+  <section class="card result" aria-live="polite" aria-label="계산 결과">
+    <div class="rlabel" id="rLabel">예상 증여세 (추정)</div>
+    <div class="rbig" id="rBig">—</div>
+    <p class="rsub" id="rSub">금액을 입력하면 자동으로 계산돼요.</p>
+    <div id="rExtra"></div>
+    <h3>계산 근거</h3>
+    <table class="basis"><tbody id="rTable"></tbody></table>
+  </section>
+
+  <section class="card" aria-label="세율표와 법 개정 안내">
+    <h2>세율표 (상속세·증여세 공통)</h2>
+    <table class="basis">
+      <thead><tr><th scope="col">과세표준</th><th scope="col" style="text-align:right">세율</th><th scope="col" style="text-align:right">누진공제</th></tr></thead>
+      <tbody>
+        <tr><th scope="row">1억원 이하</th><td>10%</td><td>—</td></tr>
+        <tr><th scope="row">1억 초과 5억 이하</th><td>20%</td><td>1,000만원</td></tr>
+        <tr><th scope="row">5억 초과 10억 이하</th><td>30%</td><td>6,000만원</td></tr>
+        <tr><th scope="row">10억 초과 30억 이하</th><td>40%</td><td>1억 6,000만원</td></tr>
+        <tr><th scope="row">30억 초과</th><td>50%</td><td>4억 6,000만원</td></tr>
+      </tbody>
+    </table>
+    <h3 style="margin-top:16px">2025~2026년 법 개정 여부</h3>
+    <ul class="plain">
+      <li>2026년 12월 기준 <strong>세율(10~50%), 일괄공제 5억원, 자녀공제 1인 5천만원, 배우자공제(최소 5억·최대 30억원), 증여재산공제(배우자 6억·직계존비속 5천만·미성년 2천만·기타친족 1천만)는 바뀌지 않았어요</strong>(상속세 및 증여세법 2026.1.2 시행본).</li>
+      <li>자녀공제 5억원, 일괄공제 확대, 최고세율 인하 등은 <u>국회 논의·제안 단계</u>로 아직 시행된 법이 아니에요. 이 계산기에는 반영하지 않았어요.</li>
+      <li>가업상속공제 요건과 상장주식 평가 방식 등은 개정 논의가 이어지고 있어요. 시행 전 내용은 달라질 수 있으니 신고 전에 법령을 확인하세요.</li>
+    </ul>
+    <h3 style="margin-top:16px">간편 계산에서 뺀 항목</h3>
+    <ul class="plain">
+      <li>증여: 10년 내 사전증여 합산·기납부세액, 세대생략 할증(30~40%), 채무 인수 부담부 증여, 재산 평가(시가·기준시가) 차이</li>
+      <li>상속: 기초공제·자녀공제 등 인적공제 합산이 5억원을 넘는 경우, 금융재산공제(최대 2억), 동거주택·영농 공제, 사전증여재산 가산, 배우자 실제 상속분에 따른 배우자공제 증액(최대 30억)</li>
+    </ul>
+  </section>
+
+  <aside class="caution" aria-label="주의사항">
+    <h2>⚠️ 주의사항</h2>
+    <ul>
+      <li>이 계산 결과는 <strong>추정치</strong>이며 신고·납부의 근거가 될 수 없어요.</li>
+      <li>세율·공제가 바뀌면 결과가 달라질 수 있어요. 2026년 기준 안내입니다.</li>
+      <li>재산 구성, 가족 관계, 사전증여 이력 등 <strong>개인 상황에 따라</strong> 실제 세액이 크게 달라져요.</li>
+      <li>실제 신고 전에는 국세청 홈택스(상속·증여세 모의계산)와 세무사 상담을 통해 확인하세요.</li>
+    </ul>
+  </aside>
+</main>
+<footer>© 생활계산소 · <a href="index.html">홈</a> · <a href="about.html">계산 기준</a> · <a href="privacy.html">개인정보처리방침</a> · 최종 확인 2026년 12월 11일</footer>
+<script>
+var $=function(id){return document.getElementById(id)};
+var touched={};
+function comma(n){var s=String(Math.round(n)),neg=s.charAt(0)==='-';if(neg)s=s.slice(1);s=s.replace(/\B(?=(\d{3})+(?!\d))/g,',');return(neg?'-':'')+s}
+function won(n){return comma(n)+'원'}
+function pct(n,d){return n.toFixed(d==null?2:d)+'%'}
+function setErr(id,msg){var el=$(id),err=$(id+'Err');if(err)err.textContent=msg||'';if(el){if(msg){el.classList.add('invalid');el.setAttribute('aria-invalid','true')}else{el.classList.remove('invalid');el.removeAttribute('aria-invalid')}}}
+/* 숫자 입력 읽기: 성공 시 number, 실패 시 null (오류 문구는 입력창 아래에 표시) */
+function readNum(id,o){
+  o=o||{};
+  var el=$(id),raw=el.value.replace(/[,\s]/g,''),show=!!touched[id]||raw!=='';
+  function fail(m){setErr(id,show?m:'');return null}
+  if(raw===''){if(o.optional){setErr(id,'');return 0}return fail('값을 입력해 주세요')}
+  if(/^-/.test(raw))return fail('음수는 입력할 수 없어요. 0 이상의 숫자만 입력해 주세요');
+  if(o.int){if(/^\d*\.\d*$/.test(raw)&&/\d/.test(raw))return fail('소수점 없이 정수로 입력해 주세요');if(!/^\d+$/.test(raw))return fail('숫자만 입력해 주세요')}
+  else if(!/^(\d+\.?\d*|\.\d+)$/.test(raw))return fail('숫자만 입력해 주세요');
+  var n=parseFloat(raw);
+  if(!isFinite(n))return fail('숫자만 입력해 주세요');
+  if(o.gt!=null&&!(n>o.gt))return fail((o.gtMsg||(o.gt+'보다 큰 값을 입력해 주세요')));
+  if(o.min!=null&&n<o.min)return fail(o.min+' 이상의 값을 입력해 주세요');
+  if(o.max!=null&&n>o.max)return fail((o.maxMsg||(comma(o.max)+' 이하의 값을 입력해 주세요')));
+  setErr(id,'');return n;
+}
+function readDate(id){
+  var el=$(id),v=el.value,show=!!touched[id]||v!=='';
+  if(!v){setErr(id,show?'날짜를 선택해 주세요':'');return null}
+  var m=/^(\d{4})-(\d{2})-(\d{2})$/.exec(v);
+  if(!m){setErr(id,'날짜 형식이 올바르지 않아요 (예: 2026-01-31)');return null}
+  var y=+m[1],mo=+m[2]-1,d=+m[3],dt=new Date(Date.UTC(y,mo,d));
+  if(y<1950||y>2100||dt.getUTCMonth()!==mo||dt.getUTCDate()!==d){setErr(id,'올바른 날짜를 입력해 주세요');return null}
+  setErr(id,'');return dt;
+}
+function formatMoneyInput(el){
+  var v=el.value,pos=el.selectionStart,raw=v.replace(/,/g,'');
+  if(!/^\d+$/.test(raw))return;
+  var before=v.slice(0,pos==null?v.length:pos).replace(/,/g,'').length;
+  var f=raw.replace(/^0+(?=\d)/,'').replace(/\B(?=(\d{3})+(?!\d))/g,',');
+  if(f!==v){el.value=f;var p=0,c=0;while(p<f.length&&c<before){if(f.charAt(p)!==',')c++;p++}try{el.setSelectionRange(p,p)}catch(e){}}
+}
+function renderTable(rows){
+  var h='';
+  for(var i=0;i<rows.length;i++){var r=rows[i];h+='<tr'+(r[2]?' class="hl"':'')+'><th scope="row">'+r[0]+'</th><td>'+r[1]+'</td></tr>'}
+  $('rTable').innerHTML=h;
+}
+function setBig(html){$('rBig').innerHTML=html}
+function setSub(html){$('rSub').innerHTML=html}
+function setExtra(html){$('rExtra').innerHTML=html||''}
+function syncSeg(name){
+  var els=document.getElementsByName(name);
+  for(var i=0;i<els.length;i++){els[i].parentNode.classList.toggle('on',els[i].checked)}
+}
+function startApp(calc,moneyOnly){
+  function handler(e){
+    var t=e.target;if(!t||!t.id)return;
+    if(e.type==='input'||e.type==='keyup'||e.type==='paste')touched[t.id]=true;
+    if(t.classList&&t.classList.contains('money')&&e.type!=='keyup')formatMoneyInput(t);
+    calc();
+  }
+  ['input','change','keyup'].forEach(function(ev){document.addEventListener(ev,handler)});
+  document.addEventListener('blur',function(e){if(e.target&&e.target.id){touched[e.target.id]=true;calc()}},true);
+  calc();
+}
+
+var BR=[[100000000,10,0],[500000000,20,10000000],[1000000000,30,60000000],[3000000000,40,160000000],[Infinity,50,460000000]];
+function taxOf(b){if(b<=0)return {tax:0,rate:0,ded:0};for(var i=0;i<BR.length;i++){if(b<=BR[i][0])return {tax:Math.max(0,Math.floor(b*BR[i][1]/100-BR[i][2])),rate:BR[i][1],ded:BR[i][2]}}}
+function formulaRows(isGift){return isGift?[['과세표준','증여재산 − 증여재산공제'],['산출세액','과세표준 × 세율 − 누진공제 (10~50%)'],['신고세액공제','산출세액 × 3% (기한 내 신고)'],['기준','상속세 및 증여세법 · 2026년 기준']]:[['과세표준','상속재산 − 채무·공과금·장례비 − 일괄공제 5억 − 배우자공제 5억'],['산출세액','과세표준 × 세율 − 누진공제 (10~50%)'],['신고세액공제','산출세액 × 3% (기한 내 신고)'],['기준','상속세 및 증여세법 · 2026년 기준']]}
+function calc(){
+  syncSeg('mode');
+  var isGift=$('modeGift').checked;
+  $('giftBox').hidden=!isGift;$('inhBox').hidden=isGift;
+  $('rLabel').textContent=isGift?'예상 증여세 (추정)':'예상 상속세 (추정)';
+  var rel=$('rel').value;
+  $('boxMinor').hidden=(rel!=='asc');$('boxMarry').hidden=(rel!=='asc');
+  var base,tx,rows,ex='',filing=$('filing').checked;
+  function empty(){setBig('—');setSub('금액을 입력하면 자동으로 계산돼요.');setExtra('');renderTable(formulaRows(isGift))}
+  if(isGift){
+    var g=readNum('gift',{gt:0,gtMsg:'0보다 큰 금액을 입력해 주세요',max:1e13,maxMsg:'금액이 너무 커요'});
+    if(g===null){empty();return}
+    var ded=0,dedName='';
+    if(rel==='spouse'){ded=600000000;dedName='배우자 6억원'}
+    else if(rel==='asc'){ if($('minor').checked){ded=20000000;dedName='직계존속 → 미성년 수증자 2천만원'}else{ded=50000000;dedName='직계존속 5천만원'}
+      if($('marry').checked){ded+=100000000;dedName+=' + 혼인·출산 1억원'} }
+    else if(rel==='desc'){ded=50000000;dedName='직계비속 5천만원'}
+    else if(rel==='rel'){ded=10000000;dedName='기타친족 1천만원'}
+    else{ded=0;dedName='해당 없음'}
+    base=Math.max(0,g-ded);
+    tx=taxOf(base);
+    var credit=filing?Math.floor(tx.tax*0.03):0;
+    var pay=tx.tax-credit;
+    setBig(comma(pay)+'<span class="unit">원</span>');
+    setSub('과세표준 <strong>'+won(base)+'</strong> · 적용 세율 <strong>'+(tx.rate||0)+'%</strong>');
+    if(base===0)ex+='<div class="notice good">증여재산이 공제 범위 안이라 증여세가 0원이에요.</div>';
+    else ex+='<div class="notice info">증여재산공제는 10년간 합산 한도예요. 이전에 같은 증여자에게 받은 재산이 있으면 합산해 입력하세요.</div>';
+    rows=[['증여재산 가액',won(g)],['증여재산공제',won(ded)+' ('+dedName+')'],['과세표준',won(base),true],['세율 / 누진공제',tx.rate?tx.rate+'% / '+won(tx.ded):'—'],['산출세액',won(tx.tax)+(tx.rate?' ('+won(base)+' × '+tx.rate+'% − '+won(tx.ded)+')':'')],['신고세액공제 (3%)',filing?'− '+won(credit):'미적용'],['납부할 증여세',won(pay),true],['기준','상속세 및 증여세법 제53조·제56조 · 2026년 기준']];
+  }else{
+    var e=readNum('estate',{gt:0,gtMsg:'0보다 큰 금액을 입력해 주세요',max:1e13,maxMsg:'금액이 너무 커요'});
+    var d=readNum('debt',{optional:true,max:1e13,maxMsg:'금액이 너무 커요'});
+    if(e===null||d===null){empty();return}
+    var sp=$('spouse').checked;
+    var lump=500000000,spd=sp?500000000:0;
+    var net=Math.max(0,e-d);
+    base=Math.max(0,net-lump-spd);
+    tx=taxOf(base);
+    var credit2=filing?Math.floor(tx.tax*0.03):0;
+    var pay2=tx.tax-credit2;
+    setBig(comma(pay2)+'<span class="unit">원</span>');
+    setSub('과세표준 <strong>'+won(base)+'</strong> · 적용 세율 <strong>'+(tx.rate||0)+'%</strong>');
+    if(base===0)ex+='<div class="notice good">공제액이 상속재산 이상이라 상속세가 0원이에요.</div>';
+    ex+='<div class="notice info">간편 계산이에요. 금융재산공제·동거주택공제·사전증여 가산 등은 반영하지 않았어요.</div>';
+    rows=[['상속재산 총액',won(e)],['채무·공과금·장례비','− '+won(d)],['일괄공제','− '+won(lump)],['배우자공제 (최소)',sp?'− '+won(spd):'해당 없음'],['과세표준',won(base),true],['세율 / 누진공제',tx.rate?tx.rate+'% / '+won(tx.ded):'—'],['산출세액',won(tx.tax)+(tx.rate?' ('+won(base)+' × '+tx.rate+'% − '+won(tx.ded)+')':'')],['신고세액공제 (3%)',filing?'− '+won(credit2):'미적용'],['납부할 상속세',won(pay2),true],['기준','상속세 및 증여세법 제18조~제21조·제26조 · 2026년 기준']];
+  }
+  setExtra(ex);renderTable(rows);
+}
+document.addEventListener('DOMContentLoaded',function(){startApp(calc)});
+</script>
+</body>
+</html>

@@ -1,0 +1,302 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>4대보험료 계산기 | 생활계산소 (2026년 기준)</title>
+<meta name="description" content="월 보수만 입력하면 국민연금·건강보험·장기요양·고용보험의 근로자 부담과 사업주 부담을 바로 계산합니다. 2026년 요율, 국민연금 기준소득월액 상·하한(41만~659만원) 반영.">
+<link rel="canonical" href="https://hookes0215-eng.github.io/life-calc-kr/social-insurance.html">
+<meta name="theme-color" content="#1f56d6">
+<meta name="robots" content="index,follow,max-image-preview:large">
+<link rel="icon" href="assets/favicon.svg" type="image/svg+xml">
+<meta name="author" content="생활계산소 편집팀">
+<meta property="og:type" content="article">
+<meta property="og:site_name" content="생활계산소">
+<meta property="og:locale" content="ko_KR">
+<meta property="og:title" content="4대보험료 계산기">
+<meta property="og:description" content="월 보수만 입력하면 국민연금·건강보험·장기요양·고용보험의 근로자 부담과 사업주 부담을 바로 계산합니다. 2026년 요율, 국민연금 기준소득월액 상·하한(41만~659만원) 반영.">
+<meta property="og:url" content="https://hookes0215-eng.github.io/life-calc-kr/social-insurance.html">
+<meta property="og:image" content="https://hookes0215-eng.github.io/life-calc-kr/assets/og-image.png">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta name="twitter:image" content="https://hookes0215-eng.github.io/life-calc-kr/assets/og-image.png">
+<meta name="twitter:card" content="summary">
+<meta name="twitter:title" content="4대보험료 계산기">
+<meta name="twitter:description" content="월 보수만 입력하면 국민연금·건강보험·장기요양·고용보험의 근로자 부담과 사업주 부담을 바로 계산합니다. 2026년 요율, 국민연금 기준소득월액 상·하한(41만~659만원) 반영.">
+<style>
+:root{--blue:#1f56d6;--blue-d:#1744ab;--blue-l:#eef3ff;--ink:#1b2430;--mute:#5d6b7c;--line:#e3e8ef;--bg:#f4f6fa;--warn:#c0392b;--ok:#0f7b4b;--yellow:#fff8e1;--yellow-b:#f0d98a}
+*{box-sizing:border-box}
+html{-webkit-text-size-adjust:100%}
+body{margin:0;background:var(--bg);color:var(--ink);font-family:-apple-system,"Apple SD Gothic Neo","Malgun Gothic",sans-serif;line-height:1.6;font-size:16px;word-break:keep-all}
+.navbar{background:#fff;border-bottom:1px solid var(--line);position:sticky;top:0;z-index:10}
+.topnav{max-width:720px;margin:0 auto;overflow-x:auto;white-space:nowrap;-webkit-overflow-scrolling:touch;padding:0 6px}
+.topnav a{display:inline-block;padding:14px 13px 11px;color:var(--mute);text-decoration:none;font-size:15px;border-bottom:3px solid transparent}
+.topnav a:hover{color:var(--blue)}
+.topnav a.on{font-weight:800;color:var(--blue);background:var(--blue-l);border-bottom-color:var(--blue)}
+.wrap{max-width:720px;margin:0 auto;padding:18px 14px 40px}
+.eyebrow{margin:6px 0 0;color:var(--blue);font-weight:700;font-size:14px}
+h1{margin:2px 0 6px;font-size:26px;line-height:1.3}
+.lead{margin:0 0 16px;color:var(--mute);font-size:15px}
+.card{background:#fff;border:1px solid var(--line);border-radius:16px;padding:18px 16px;margin:0 0 14px;box-shadow:0 1px 3px rgba(20,40,80,.05)}
+.card h2{margin:0 0 12px;font-size:18px}
+.field{margin:0 0 16px}
+.field:last-child{margin-bottom:0}
+.field label,.field .lab{display:block;font-weight:700;font-size:15px;margin:0 0 6px}
+.field .opt{font-weight:400;color:var(--mute);font-size:13px}
+.field .help{margin:5px 0 0;color:var(--mute);font-size:13px}
+input[type=text],input[type=date],select{width:100%;font:inherit;font-size:20px;padding:13px 14px;border:1.5px solid #c9d2df;border-radius:12px;background:#fff;color:var(--ink);min-height:52px;-webkit-appearance:none;appearance:none}
+select{background-image:linear-gradient(45deg,transparent 50%,#667 50%),linear-gradient(135deg,#667 50%,transparent 50%);background-position:calc(100% - 22px) 22px,calc(100% - 16px) 22px;background-size:6px 6px;background-repeat:no-repeat;padding-right:38px}
+input:focus,select:focus{outline:3px solid rgba(31,86,214,.25);border-color:var(--blue)}
+input.invalid{border-color:var(--warn);background:#fff6f5}
+.err{color:var(--warn);font-size:14px;font-weight:600;margin:5px 0 0;min-height:0}
+.err:empty{display:none}
+.unit-wrap{position:relative}
+.unit-wrap input{padding-right:48px}
+.unit-wrap .u{position:absolute;right:14px;top:50%;transform:translateY(-50%);color:var(--mute);font-size:16px;pointer-events:none}
+.seg{display:flex;gap:6px;background:#eef1f6;padding:4px;border-radius:12px}
+.seg label{flex:1;margin:0;text-align:center;padding:11px 6px;border-radius:9px;cursor:pointer;font-weight:700;color:var(--mute);font-size:16px}
+.seg input{position:absolute;opacity:0;pointer-events:none}
+.seg label.on{background:#fff;color:var(--blue);box-shadow:0 1px 3px rgba(0,0,0,.12)}
+.check{display:flex;align-items:center;gap:12px;font-size:17px;font-weight:700;padding:12px 14px;border:1.5px solid #c9d2df;border-radius:12px;cursor:pointer}
+.check input{width:26px;height:26px;flex:none;accent-color:var(--blue)}
+.row2{display:grid;grid-template-columns:1fr 1fr;gap:12px}
+@media(max-width:480px){.row2{grid-template-columns:1fr}}
+.result{border:2px solid var(--blue);background:linear-gradient(180deg,#f7f9ff,#fff)}
+.rlabel{font-weight:700;color:var(--mute);font-size:15px}
+.rbig{font-size:clamp(34px,10vw,52px);font-weight:800;color:var(--blue);line-height:1.2;margin:4px 0 2px;word-break:break-all;font-variant-numeric:tabular-nums}
+.rbig .unit{font-size:.5em;margin-left:4px;color:var(--ink);font-weight:700}
+.rsub{color:var(--mute);font-size:15px;margin:0 0 10px}
+.rsub strong{color:var(--ink)}
+.notice{padding:11px 13px;border-radius:10px;font-size:15px;margin:10px 0;font-weight:600}
+.notice.bad{background:#fdecea;color:#8c1d12;border:1px solid #f5c2bc}
+.notice.good{background:#e9f7ef;color:#0b5c39;border:1px solid #b9e3cc}
+.notice.info{background:var(--blue-l);color:var(--blue-d);border:1px solid #cddafb}
+.tiles{display:grid;grid-template-columns:1fr 1fr;gap:10px;margin:12px 0}
+.tile{background:#fff;border:1px solid var(--line);border-radius:12px;padding:10px 12px}
+.tile .t{color:var(--mute);font-size:13px}
+.tile .v{font-size:clamp(20px,6vw,26px);font-weight:800;font-variant-numeric:tabular-nums;word-break:break-all}
+.result h3{margin:16px 0 6px;font-size:16px}
+table.basis{width:100%;border-collapse:collapse;font-size:15px}
+table.basis th,table.basis td{padding:9px 6px;border-bottom:1px solid var(--line);text-align:left;vertical-align:top}
+table.basis th{width:42%;color:var(--mute);font-weight:600}
+table.basis td{font-weight:600;text-align:right;word-break:break-all}
+table.basis tr.hl td,table.basis tr.hl th{color:var(--ink);background:var(--blue-l)}
+ul.plain{margin:0;padding-left:20px}
+ul.plain li{margin:6px 0;font-size:15px}
+.caution{background:var(--yellow);border:1px solid var(--yellow-b);border-radius:14px;padding:16px;margin:0 0 14px}
+.caution h2{margin:0 0 8px;font-size:17px}
+.caution ul{margin:0;padding-left:20px;font-size:14.5px}
+.caution li{margin:5px 0}
+.tag{display:inline-block;font-size:12px;font-weight:700;color:#8a5a00;background:#ffecb3;border-radius:6px;padding:1px 6px;vertical-align:middle}
+.btn{font:inherit;font-size:15px;font-weight:700;padding:9px 14px;border:1.5px solid var(--blue);color:var(--blue);background:#fff;border-radius:10px;cursor:pointer;margin-top:8px}
+footer{max-width:720px;margin:0 auto;padding:0 14px 40px;color:var(--mute);font-size:13px;text-align:center}
+footer a{color:var(--blue)}
+</style>
+<script type="application/ld+json">
+{
+  "@context": "https://schema.org",
+  "@graph": [
+    {
+      "@type": "WebApplication",
+      "name": "4대보험료 계산기",
+      "url": "https://hookes0215-eng.github.io/life-calc-kr/social-insurance.html",
+      "applicationCategory": "FinanceApplication",
+      "operatingSystem": "Any",
+      "inLanguage": "ko-KR",
+      "offers": {
+        "@type": "Offer",
+        "price": "0",
+        "priceCurrency": "KRW"
+      },
+      "description": "월 보수만 입력하면 국민연금·건강보험·장기요양·고용보험의 근로자 부담과 사업주 부담을 바로 계산합니다. 2026년 요율, 국민연금 기준소득월액 상·하한(41만~659만원) 반영."
+    },
+    {
+      "@type": "BreadcrumbList",
+      "itemListElement": [
+        {
+          "@type": "ListItem",
+          "position": 1,
+          "name": "생활계산소",
+          "item": "https://hookes0215-eng.github.io/life-calc-kr/"
+        },
+        {
+          "@type": "ListItem",
+          "position": 2,
+          "name": "4대보험료 계산기",
+          "item": "https://hookes0215-eng.github.io/life-calc-kr/social-insurance.html"
+        }
+      ]
+    }
+  ]
+}
+</script>
+</head>
+<body>
+<div class="navbar"><nav class="topnav" aria-label="계산기 메뉴"><a href="index.html">홈</a><a href="salary.html">실수령액</a><a href="unemployment.html">실업급여</a><a href="freelancer-tax.html">3.3%·종소세</a><a href="year-end-tax.html">연말정산</a><a href="severance.html">퇴직금</a><a href="weekly-holiday.html">주휴수당</a><a href="parental-leave.html">육아휴직</a><a href="social-insurance.html" class="on" aria-current="page">4대보험</a><a href="loan.html">대출이자</a><a href="deposit-interest.html">예적금이자</a><a href="rent-convert.html">전월세전환</a><a href="car-tax.html">자동차세</a><a href="used-car-tax.html">중고차취득세</a><a href="margin.html">판매마진</a><a href="gift-inheritance-tax.html">증여·상속세</a><a href="real-income.html">실질소득</a><a href="about.html">소개</a></nav></div>
+<main class="wrap">
+  <p class="eyebrow">생활계산소 · 2026년 기준</p>
+  <h1>4대보험료 계산기</h1>
+  <p class="lead">월 보수를 입력하면 근로자 부담분과 사업주 부담분을 보험별로 나눠 보여줘요. 숫자만 입력하세요.</p>
+
+  <section class="card" aria-label="입력">
+    <div class="field">
+      <label for="pay">월 보수 <span class="opt">(세전, 비과세 제외)</span></label>
+      <div class="unit-wrap"><input type="text" id="pay" class="money" inputmode="numeric" autocomplete="off" value="3,000,000" placeholder="예: 3,000,000"><span class="u">원</span></div>
+      <p class="help">식대 등 비과세 항목을 뺀 월 급여예요. 보험료는 이 금액을 기준으로 계산해요.</p>
+      <p class="err" id="payErr" role="alert"></p>
+    </div>
+    <div class="field">
+      <label for="corp">사업장 규모 <span class="opt">(사업주 고용안정·직업능력개발 요율)</span></label>
+      <select id="corp">
+        <option value="0.25">150인 미만 기업 (0.25%)</option>
+        <option value="0.45">150인 이상 우선지원대상기업 (0.45%)</option>
+        <option value="0.65">150인 이상 1,000인 미만 (0.65%)</option>
+        <option value="0.85">1,000인 이상·국가·지자체 (0.85%)</option>
+      </select>
+    </div>
+  </section>
+
+  <section class="card result" aria-live="polite" aria-label="계산 결과">
+    <div class="rlabel">근로자 월 부담 합계 (추정)</div>
+    <div class="rbig" id="rBig">—</div>
+    <p class="rsub" id="rSub">월 보수를 입력하면 자동으로 계산돼요.</p>
+    <div class="tiles" id="rTiles"></div>
+    <div id="rExtra"></div>
+    <h3>보험별 부담액</h3>
+    <table class="basis" id="splitTable"><thead><tr><th scope="col" style="width:34%">보험</th><th scope="col" style="text-align:right">근로자</th><th scope="col" style="text-align:right">사업주</th></tr></thead><tbody id="splitBody"></tbody></table>
+    <h3>계산 근거</h3>
+    <table class="basis"><tbody id="rTable"></tbody></table>
+  </section>
+
+  <section class="card" aria-label="요율 안내">
+    <h2>2026년 요율과 기준일</h2>
+    <ul class="plain">
+      <li><strong>국민연금</strong> 9.5% (근로자 4.75% + 사업주 4.75%) · 기준소득월액 하한 41만원~상한 659만원 (2026.7.1~2027.6.30 적용, 그 전 2025.7~2026.6은 40만~637만원)</li>
+      <li><strong>건강보험</strong> 7.19% (각 3.595%) · 2026.1.1 적용. 월 보험료 하한 20,160원, 상한 9,183,480원(노사 합계)</li>
+      <li><strong>장기요양</strong> 건강보험료의 13.14% (보수의 0.9448%) · 2026년 기준</li>
+      <li><strong>고용보험</strong> 실업급여 1.8% (각 0.9%) + 사업주만 부담하는 고용안정·직업능력개발 0.25~0.85%</li>
+      <li><strong>산재보험</strong>은 업종별 요율로 사업주가 전액 부담해요(이 계산기에는 미포함).</li>
+      <li>2027년에는 국민연금이 10%(각 5%)로 오르고, 건강보험은 7.19% 동결, 장기요양은 0.9994%(건강보험료의 13.90%)로 인상이 결정됐어요. 고용보험 2.0%(근로자 1.0%)는 정부안 단계예요.</li>
+    </ul>
+  </section>
+
+  <aside class="caution" aria-label="주의사항">
+    <h2>⚠️ 주의사항</h2>
+    <ul>
+      <li>이 계산 결과는 <strong>추정치</strong>예요. 실제 고지액은 10원 미만 절사 방식과 소득 신고 시점에 따라 다를 수 있어요.</li>
+      <li>요율·상하한이 바뀌면 결과가 달라질 수 있어요. 2026년 기준 안내입니다.</li>
+      <li>국민연금은 신고된 기준소득월액, 건강보험은 보수 외 소득·정산 보험료 등 <strong>개인 상황에 따라</strong> 달라져요.</li>
+      <li>정확한 금액은 4대사회보험 정보연계센터(4insure.or.kr), 국민연금공단·국민건강보험공단에서 확인하세요.</li>
+    </ul>
+  </aside>
+</main>
+<footer>© 생활계산소 · <a href="index.html">홈</a> · <a href="about.html">계산 기준</a> · <a href="privacy.html">개인정보처리방침</a> · 최종 확인 2026년 12월 11일</footer>
+<script>
+var $=function(id){return document.getElementById(id)};
+var touched={};
+function comma(n){var s=String(Math.round(n)),neg=s.charAt(0)==='-';if(neg)s=s.slice(1);s=s.replace(/\B(?=(\d{3})+(?!\d))/g,',');return(neg?'-':'')+s}
+function won(n){return comma(n)+'원'}
+function pct(n,d){return n.toFixed(d==null?2:d)+'%'}
+function setErr(id,msg){var el=$(id),err=$(id+'Err');if(err)err.textContent=msg||'';if(el){if(msg){el.classList.add('invalid');el.setAttribute('aria-invalid','true')}else{el.classList.remove('invalid');el.removeAttribute('aria-invalid')}}}
+/* 숫자 입력 읽기: 성공 시 number, 실패 시 null (오류 문구는 입력창 아래에 표시) */
+function readNum(id,o){
+  o=o||{};
+  var el=$(id),raw=el.value.replace(/[,\s]/g,''),show=!!touched[id]||raw!=='';
+  function fail(m){setErr(id,show?m:'');return null}
+  if(raw===''){if(o.optional){setErr(id,'');return 0}return fail('값을 입력해 주세요')}
+  if(/^-/.test(raw))return fail('음수는 입력할 수 없어요. 0 이상의 숫자만 입력해 주세요');
+  if(o.int){if(/^\d*\.\d*$/.test(raw)&&/\d/.test(raw))return fail('소수점 없이 정수로 입력해 주세요');if(!/^\d+$/.test(raw))return fail('숫자만 입력해 주세요')}
+  else if(!/^(\d+\.?\d*|\.\d+)$/.test(raw))return fail('숫자만 입력해 주세요');
+  var n=parseFloat(raw);
+  if(!isFinite(n))return fail('숫자만 입력해 주세요');
+  if(o.gt!=null&&!(n>o.gt))return fail((o.gtMsg||(o.gt+'보다 큰 값을 입력해 주세요')));
+  if(o.min!=null&&n<o.min)return fail(o.min+' 이상의 값을 입력해 주세요');
+  if(o.max!=null&&n>o.max)return fail((o.maxMsg||(comma(o.max)+' 이하의 값을 입력해 주세요')));
+  setErr(id,'');return n;
+}
+function readDate(id){
+  var el=$(id),v=el.value,show=!!touched[id]||v!=='';
+  if(!v){setErr(id,show?'날짜를 선택해 주세요':'');return null}
+  var m=/^(\d{4})-(\d{2})-(\d{2})$/.exec(v);
+  if(!m){setErr(id,'날짜 형식이 올바르지 않아요 (예: 2026-01-31)');return null}
+  var y=+m[1],mo=+m[2]-1,d=+m[3],dt=new Date(Date.UTC(y,mo,d));
+  if(y<1950||y>2100||dt.getUTCMonth()!==mo||dt.getUTCDate()!==d){setErr(id,'올바른 날짜를 입력해 주세요');return null}
+  setErr(id,'');return dt;
+}
+function formatMoneyInput(el){
+  var v=el.value,pos=el.selectionStart,raw=v.replace(/,/g,'');
+  if(!/^\d+$/.test(raw))return;
+  var before=v.slice(0,pos==null?v.length:pos).replace(/,/g,'').length;
+  var f=raw.replace(/^0+(?=\d)/,'').replace(/\B(?=(\d{3})+(?!\d))/g,',');
+  if(f!==v){el.value=f;var p=0,c=0;while(p<f.length&&c<before){if(f.charAt(p)!==',')c++;p++}try{el.setSelectionRange(p,p)}catch(e){}}
+}
+function renderTable(rows){
+  var h='';
+  for(var i=0;i<rows.length;i++){var r=rows[i];h+='<tr'+(r[2]?' class="hl"':'')+'><th scope="row">'+r[0]+'</th><td>'+r[1]+'</td></tr>'}
+  $('rTable').innerHTML=h;
+}
+function setBig(html){$('rBig').innerHTML=html}
+function setSub(html){$('rSub').innerHTML=html}
+function setExtra(html){$('rExtra').innerHTML=html||''}
+function syncSeg(name){
+  var els=document.getElementsByName(name);
+  for(var i=0;i<els.length;i++){els[i].parentNode.classList.toggle('on',els[i].checked)}
+}
+function startApp(calc,moneyOnly){
+  function handler(e){
+    var t=e.target;if(!t||!t.id)return;
+    if(e.type==='input'||e.type==='keyup'||e.type==='paste')touched[t.id]=true;
+    if(t.classList&&t.classList.contains('money')&&e.type!=='keyup')formatMoneyInput(t);
+    calc();
+  }
+  ['input','change','keyup'].forEach(function(ev){document.addEventListener(ev,handler)});
+  document.addEventListener('blur',function(e){if(e.target&&e.target.id){touched[e.target.id]=true;calc()}},true);
+  calc();
+}
+
+var NP_MIN=410000, NP_MAX=6590000, NP_RATE=9.5;
+var HI_RATE=7.19, LTC_OF_HI=0.1314, HI_MIN=20160, HI_MAX=9183480, EI_RATE=1.8;
+function f10(x){return Math.floor(x/10)*10}
+function formulaRows(){return [['국민연금','기준소득월액(41만~659만) × 4.75%'],['건강보험','월 보수 × 3.595%'],['장기요양','건강보험료 × 13.14%'],['고용보험','월 보수 × 0.9% (사업주는 + 고안직능 0.25~0.85%)'],['기준','2026년 기준 · 10원 미만 절사']]}
+function calc(){
+  var pay=readNum('pay',{gt:0,gtMsg:'0보다 큰 금액을 입력해 주세요',max:1e10,maxMsg:'금액이 너무 커요'});
+  if(pay===null){setBig('—');setSub('월 보수를 입력하면 자동으로 계산돼요.');$('rTiles').innerHTML='';$('splitBody').innerHTML='';setExtra('');renderTable(formulaRows());return}
+  var ei2=parseFloat($('corp').value);
+  var npBase=Math.min(Math.max(Math.floor(pay/1000)*1000,NP_MIN),NP_MAX);
+  var np=f10(npBase*NP_RATE/200);   /* 한쪽 부담 4.75% */
+  var hiTotal=Math.min(Math.max(f10(pay*HI_RATE/100),HI_MIN),HI_MAX);
+  var hi=f10(hiTotal/2);
+  var ltcTotal=f10(hiTotal*LTC_OF_HI);
+  var ltc=f10(hi*LTC_OF_HI);
+  var ei=f10(pay*0.9/100);
+  var eiBiz=f10(pay*(0.9+ei2)/100);
+  var emp=np+hi+ltc+ei;
+  var biz=np+hi+ltc+eiBiz;
+  setBig(comma(emp)+'<span class="unit">원</span>');
+  setSub('월 보수 대비 약 <strong>'+(emp/pay*100).toFixed(2)+'%</strong> · 실수령(세전 기준) 약 '+won(pay-emp));
+  $('rTiles').innerHTML='<div class="tile"><div class="t">근로자 부담 합계</div><div class="v">'+comma(emp)+'원</div></div><div class="tile"><div class="t">사업주 부담 합계</div><div class="v">'+comma(biz)+'원</div></div><div class="tile"><div class="t">총 납부액</div><div class="v">'+comma(emp+biz)+'원</div></div><div class="tile"><div class="t">연간 근로자 부담</div><div class="v">'+comma(emp*12)+'원</div></div>';
+  var rows=[['국민연금',np,np],['건강보험',hi,hi],['장기요양',ltc,ltc],['고용보험',ei,eiBiz],['합계',emp,biz]];
+  var h='';rows.forEach(function(r,i){h+='<tr'+(i===4?' class="hl"':'')+'><th scope="row">'+r[0]+'</th><td>'+comma(r[1])+'원</td><td>'+comma(r[2])+'원</td></tr>'});
+  $('splitBody').innerHTML=h;
+  var ex='';
+  if(pay<NP_MIN)ex+='<div class="notice info">월 보수가 국민연금 기준소득월액 하한(41만원)보다 낮아 41만원을 기준으로 계산했어요.</div>';
+  if(pay>NP_MAX)ex+='<div class="notice info">월 보수가 국민연금 기준소득월액 상한(659만원)을 넘어 659만원을 기준으로 계산했어요. 국민연금은 더 늘지 않아요.</div>';
+  if(hiTotal===HI_MIN&&f10(pay*HI_RATE/100)<HI_MIN)ex+='<div class="notice info">건강보험료가 월 하한액(20,160원)으로 적용됐어요.</div>';
+  if(hiTotal===HI_MAX)ex+='<div class="notice info">건강보험료가 월 상한액(9,183,480원)으로 적용됐어요.</div>';
+  setExtra(ex);
+  renderTable([
+    ['월 보수',won(pay)],
+    ['국민연금 기준소득월액',won(npBase)+' (천원 미만 절사, 41만~659만 범위) · 9.5%, 각 4.75%'],
+    ['건강보험료 (노사 합계)',won(hiTotal)+' = 보수 × 7.19% · 근로자 '+won(hi)+' (3.595%)'],
+    ['장기요양 (건강보험료 × 13.14%)',won(ltcTotal)+' · 근로자 '+won(ltc)],
+    ['고용보험 (근로자 0.9%)',won(ei)],
+    ['고용보험 (사업주 0.9% + '+ei2+'%)',won(eiBiz)],
+    ['근로자 합계',won(emp),true],
+    ['사업주 합계 (산재 제외)',won(biz),true],
+    ['요율 기준일','2026년 (국민연금 상·하한 2026.7.1~2027.6.30 적용)']
+  ]);
+}
+document.addEventListener('DOMContentLoaded',function(){startApp(calc)});
+</script>
+</body>
+</html>
