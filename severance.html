@@ -29,7 +29,8 @@
 html{-webkit-text-size-adjust:100%}
 body{margin:0;background:var(--bg);color:var(--ink);font-family:-apple-system,"Apple SD Gothic Neo","Malgun Gothic",sans-serif;line-height:1.6;font-size:16px;word-break:keep-all}
 .navbar{background:#fff;border-bottom:1px solid var(--line);position:sticky;top:0;z-index:10}
-.topnav{max-width:720px;margin:0 auto;overflow-x:auto;white-space:nowrap;-webkit-overflow-scrolling:touch;padding:0 6px}
+.topnav{max-width:none;margin:0;overflow-x:auto;white-space:nowrap;-webkit-overflow-scrolling:touch;padding:0 14px;scrollbar-width:none}
+.topnav::-webkit-scrollbar{display:none}
 .topnav a{display:inline-block;padding:14px 13px 11px;color:var(--mute);text-decoration:none;font-size:15px;border-bottom:3px solid transparent}
 .topnav a:hover{color:var(--blue)}
 .topnav a.on{font-weight:800;color:var(--blue);background:var(--blue-l);border-bottom-color:var(--blue)}

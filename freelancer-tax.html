@@ -13,7 +13,8 @@
 html{-webkit-text-size-adjust:100%}
 body{margin:0;background:var(--bg);color:var(--ink);font-family:-apple-system,"Apple SD Gothic Neo","Malgun Gothic",sans-serif;line-height:1.6;font-size:16px;word-break:keep-all}
 .navbar{background:#fff;border-bottom:1px solid var(--line);position:sticky;top:0;z-index:10}
-.topnav{max-width:720px;margin:0 auto;overflow-x:auto;white-space:nowrap;-webkit-overflow-scrolling:touch;padding:0 6px}
+.topnav{max-width:none;margin:0;overflow-x:auto;white-space:nowrap;-webkit-overflow-scrolling:touch;padding:0 14px;scrollbar-width:none}
+.topnav::-webkit-scrollbar{display:none}
 .topnav a{display:inline-block;padding:14px 13px 11px;color:var(--mute);text-decoration:none;font-size:15px;border-bottom:3px solid transparent}
 .topnav a:hover{color:var(--blue)}
 .topnav a.on{font-weight:800;color:var(--blue);background:var(--blue-l);border-bottom-color:var(--blue)}
@@ -130,7 +131,7 @@ select{font-size:17px}
     </div>
     <div class="field">
       <label for="wAmt" id="wAmtLabel">세전 금액 <span class="opt">(3.3% 떼기 전 지급액·청구액)</span></label>
-      <div class="unit-wrap"><input type="text" id="wAmt" class="money" inputmode="numeric" autocomplete="off" placeholder="예: 1,000,000"><span class="u">원</span></div>
+      <div class="unit-wrap"><input type="text" id="wAmt" class="money" inputmode="numeric" autocomplete="off" value="1,000,000" placeholder="예: 1,000,000"><span class="u">원</span></div>
       <p class="err" id="wAmtErr" role="alert"></p>
     </div>
     <div class="row2">
@@ -162,7 +163,7 @@ select{font-size:17px}
     <h2><span class="num">2</span>5월 종합소득세 환급·추가납부 시뮬레이터</h2>
     <div class="field">
       <label for="annual">연간 누적 수입 <span class="opt">(세전, 3.3% 떼기 전)</span></label>
-      <div class="unit-wrap"><input type="text" id="annual" class="money" inputmode="numeric" autocomplete="off" placeholder="예: 30,000,000"><span class="u">원</span></div>
+      <div class="unit-wrap"><input type="text" id="annual" class="money" inputmode="numeric" autocomplete="off" value="30,000,000" placeholder="예: 30,000,000"><span class="u">원</span></div>
       <div class="btnrow">
         <button type="button" class="btn small" id="useMemoYear">메모의 올해 합계 가져오기</button>
         <button type="button" class="btn small" id="useMemoMonth">메모의 선택 월 합계 가져오기</button>
