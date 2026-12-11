@@ -313,7 +313,7 @@ function calc(){
   var local=Math.round(total*0.1);
   var ex='';
   if(c+d<=T)ex+='<div class="notice info">카드 사용액 합계('+won(c+d)+')가 총급여의 25%('+won(T)+') 이하라 카드 소득공제는 0원이에요.</div>';
-  else if(rawDed>lim)ex+='<div class="notice info">계산된 공제액('+won(rawDed)+')이 기본 한도 '+won(lim)+'를 넘어 한도까지만 반영했어요.</div>';
+  else if(rawDed>lim)ex+='<div class="notice info">계산된 공제액('+won(rawDed)+')이 기본 한도 '+won(lim)+'을 넘어 한도까지만 반영했어요.</div>';
   if(m>0&&m<=medT)ex+='<div class="notice info">의료비가 총급여의 3%('+won(medT)+') 이하라 의료비 세액공제는 0원이에요.</div>';
   if(!noLimit&&medExcess>MED_LIMIT)ex+='<div class="notice info">일반 의료비 한도 700만원을 넘는 부분은 제외했어요.</div>';
   setBig(comma(total)+'<span class="unit">원</span>');
